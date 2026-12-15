@@ -42,7 +42,9 @@
               <div class="address-actions">
                 <button type="button" class="address-toggle" v-if="form.manyType !== 'divide' && !showCc" @click.stop="openCc">CC</button>
                 <button type="button" class="address-toggle" v-if="form.manyType !== 'divide' && !showBcc" @click.stop="openBcc">BCC</button>
-                <Icon icon="fa7-solid:user-plus" width="20" height="20" class="add-contact" @click.stop="openContacts('receive')" />
+                <button type="button" class="glass-icon add-contact" :aria-label="t('recentContacts')" @click.stop="openContacts('receive')">
+                  <Icon icon="fa7-solid:user-plus" width="16" height="16"/>
+                </button>
               </div>
             </template>
           </el-input-tag>
@@ -70,7 +72,9 @@
             </template>
             <template #suffix>
               <div class="address-actions">
-                <Icon icon="fa7-solid:user-plus" width="20" height="20" class="add-contact" @click.stop="openContacts('cc')" />
+                <button type="button" class="glass-icon add-contact" :aria-label="t('recentContacts')" @click.stop="openContacts('cc')">
+                  <Icon icon="fa7-solid:user-plus" width="16" height="16"/>
+                </button>
               </div>
             </template>
           </el-input-tag>
@@ -98,7 +102,9 @@
             </template>
             <template #suffix>
               <div class="address-actions">
-                <Icon icon="fa7-solid:user-plus" width="20" height="20" class="add-contact" @click.stop="openContacts('bcc')" />
+                <button type="button" class="glass-icon add-contact" :aria-label="t('recentContacts')" @click.stop="openContacts('bcc')">
+                  <Icon icon="fa7-solid:user-plus" width="16" height="16"/>
+                </button>
               </div>
             </template>
           </el-input-tag>
@@ -106,12 +112,12 @@
         <el-input v-model="form.subject" :placeholder="t('subject')" size="large"  @focus="hideEmptyCcBcc" />
         <tinyEditor :def-value="defValue" ref="editor" @change="change" @focus="focusChange" />
         <div class="button-item">
-          <div class="att-add" @click="chooseFile">
-            <Icon icon="iconamoon:attachment-fill" width="24" height="24"/>
-          </div>
-          <div class="att-clear" @click="clearContent">
-            <Icon icon="icon-park-outline:clear-format" width="24" height="24 "/>
-          </div>
+          <button class="glass-icon att-add" type="button" :aria-label="t('attachFiles')" @click="chooseFile">
+            <Icon icon="iconamoon:attachment-fill" width="20" height="20"/>
+          </button>
+          <button class="glass-icon att-clear" type="button" :aria-label="t('clearContent')" @click="clearContent">
+            <Icon icon="icon-park-outline:clear-format" width="20" height="20"/>
+          </button>
           <div class="att-list">
             <div class="att-item" v-for="(item,index) in form.attachments" :key="index">
               <Icon v-bind="getIconByName(item.filename)"/>
@@ -906,11 +912,6 @@ function close() {
         gap: 4px;
       }
 
-      :deep(.el-input-tag) {
-        padding-right: 0;
-        padding-left: 0;
-      }
-
       :deep(.el-input-tag__suffix) {
         padding-right: 5px;
       }
@@ -918,26 +919,8 @@ function close() {
         padding-left: 5px;
       }
 
-      :deep(.el-input__wrapper) {
-        padding-left: 5px;
-        padding-right: 5px;
-      }
-
-      :deep(.el-input-tag),
-      :deep(.el-input__wrapper),
-      :deep(.el-input-tag.is-focused),
-      :deep(.el-input-tag.is-hovering),
-      :deep(.el-input-tag:hover),
-      :deep(.el-input__wrapper.is-focus),
-      :deep(.el-input__wrapper:hover) {
+      :deep(.el-input-tag), :deep(.el-input__wrapper) {
         padding-inline: 10px;
-        box-shadow: var(--glass-edge);
-        border-radius: 12px;
-        background: var(--field-glass);
-      }
-
-      :deep(.el-input-tag.is-focused), :deep(.el-input__wrapper.is-focus) {
-        box-shadow: inset 0 0 0 1px var(--el-color-primary);
       }
 
       :deep(.tox-tinymce:not(.tox-fullscreen)) {
@@ -947,28 +930,11 @@ function close() {
       .address-actions {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 5px;
         margin-right: 3px;
       }
 
-      .address-toggle {
-        border: none;
-        background: transparent;
-        padding: 0;
-        color: var(--regular-text-color);
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 1;
-        cursor: pointer;
-
-        &:hover,
-        &:focus {
-          color: var(--regular-text-color);
-        }
-      }
-
-      .item-title {
-      }
+      .address-toggle { cursor: pointer; }
 
       .button-item {
         display: grid;
@@ -1044,8 +1010,9 @@ function close() {
   cursor: pointer;
 }
 
-.add-contact {
-  color: var(--regular-text-color)
+.address-actions .add-contact {
+  width: 26px;
+  height: 26px;
 }
 
 .write-select {

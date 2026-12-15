@@ -9,15 +9,15 @@
         <div>
           <span v-if="setNameShow" class="edit-name-input">
             <el-input v-model="accountName"  ></el-input>
-            <span class="edit-name" @click="setName">
+            <button class="edit-name" type="button" @click="setName">
              {{$t('save')}}
-            </span>
+            </button>
           </span>
           <span v-else class="user-name">
             <span >{{ userStore.user.name }}</span>
-            <span class="edit-name" @click="showSetName">
+            <button class="edit-name" type="button" @click="showSetName">
              {{$t('change')}}
-            </span>
+            </button>
           </span>
         </div>
       </div>
@@ -28,7 +28,7 @@
       <div class="item setting-row">
         <div>{{$t('password')}}</div>
         <div>
-          <el-button type="primary" @click="pwdShow = true">{{$t('changePwdBtn')}}</el-button>
+          <el-button v-lens.press type="primary" @click="pwdShow = true">{{$t('changePwdBtn')}}</el-button>
         </div>
       </div>
     </div>
@@ -38,6 +38,7 @@
         <div>{{$t('preferredLanguage')}}</div>
         <el-select
             :model-value="langSelect"
+            v-lens
             class="language-select"
             placeholder="Select"
             @change="changeLang"
@@ -56,7 +57,7 @@
       <div class="language-row setting-row">
         <div>{{$t('noticeInfo')}}</div>
         <div>
-          <el-button @click="uiStore.showNotice()">{{$t('viewNotice')}}</el-button>
+          <el-button v-lens.press @click="uiStore.showNotice()">{{$t('viewNotice')}}</el-button>
         </div>
       </div>
     </div>
@@ -66,7 +67,7 @@
         {{$t('delAccountMsg')}}
       </div>
       <div>
-        <el-button type="primary" @click="deleteConfirm">{{$t('deleteUserBtn')}}</el-button>
+        <el-button type="danger" @click="deleteConfirm">{{$t('deleteUserBtn')}}</el-button>
       </div>
     </div>
     <el-dialog v-model="pwdShow" :title="$t('changePassword')" width="340">
@@ -287,16 +288,14 @@ function submitPwd() {
       }
 
       .edit-name-input {
-        position: absolute;
-        bottom: -6px;
-        .el-input {
-          width: min(200px,calc(100vw - 222px));
-        }
+        display: grid;
+        grid-template-columns: minmax(0, 200px) auto;
+        justify-content: start;
+        align-items: center;
       }
 
       .edit-name {
-        color: var(--el-color-primary);
-        padding-left: 10px;
+        margin-left: 8px;
         white-space: nowrap;
         cursor: pointer;
       }
@@ -329,7 +328,7 @@ function submitPwd() {
 
     > div:last-child {
       min-width: 0;
-      overflow: hidden;
+      overflow-wrap: anywhere;
       text-align: left;
     }
 

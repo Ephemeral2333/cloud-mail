@@ -1,5 +1,5 @@
 <template>
-  <button class="theme-toggle" type="button" :title="t(ui.dark ? 'lightTheme' : 'darkTheme')"
+  <button v-lens.press class="theme-toggle" type="button" :title="t(ui.dark ? 'lightTheme' : 'darkTheme')"
           :aria-label="t(ui.dark ? 'lightTheme' : 'darkTheme')" @click="toggle">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

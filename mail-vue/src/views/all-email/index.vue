@@ -18,7 +18,9 @@
 
     >
       <template #first>
-        <Icon class="icon" icon="fluent:broom-sparkle-16-regular" width="22" height="22" @click="openBathDelete"/>
+        <button type="button" class="glass-icon" :aria-label="$t('clearEmail')" @click="openBathDelete">
+          <Icon icon="fluent:broom-sparkle-16-regular" width="18" height="18"/>
+        </button>
       </template>
     </emailScroll>
     <el-dialog v-model="showBathDelete" :title="$t('clearEmail')" width="335"
@@ -37,7 +39,7 @@
                         size="default"
         />
         <div class="clear-button">
-          <el-select v-model="clearParams.type" style="width: 200px">
+          <el-select v-lens v-model="clearParams.type" style="width: 200px">
             <el-option key="eq" :label="t('equal')" value="eq"/>
             <el-option key="left" :label="t('leading')" value="left"/>
             <el-option key="include" :label="t('include')" value="include"/>

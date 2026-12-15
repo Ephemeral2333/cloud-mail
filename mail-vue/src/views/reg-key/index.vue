@@ -1,7 +1,9 @@
 <template>
   <div class="reg-key">
     <div class="header-actions">
-      <Icon class="icon" icon="ion:add-outline" width="23" height="23" @click="openAdd"/>
+      <button type="button" class="glass-icon" :aria-label="$t('add')" @click="openAdd">
+        <Icon icon="ion:add-outline" width="18" height="18"/>
+      </button>
       <div class="search">
         <el-input
             v-model="params.code"
@@ -10,9 +12,15 @@
         >
         </el-input>
       </div>
-      <Icon class="icon" icon="iconoir:search" @click="search" width="20" height="20"/>
-      <Icon class="icon" icon="ion:reload" width="18" height="18" @click="refresh"/>
-      <Icon class="icon" icon="fluent:broom-sparkle-16-regular" width="22" height="22" @click="clearNotUse"/>
+      <button type="button" class="glass-icon" :aria-label="$t('search')" @click="search">
+        <Icon icon="iconoir:search" width="18" height="18"/>
+      </button>
+      <button type="button" class="glass-icon" :aria-label="$t('refresh')" @click="refresh">
+        <Icon icon="ion:reload" width="18" height="18"/>
+      </button>
+      <button type="button" class="glass-icon" :aria-label="$t('clear')" @click="clearNotUse">
+        <Icon icon="fluent:broom-sparkle-16-regular" width="18" height="18"/>
+      </button>
     </div>
 
     <el-scrollbar class="scrollbar">
@@ -67,7 +75,7 @@
             <Icon @click.stop="genCode" class="gen-code" icon="bitcoin-icons:refresh-filled" width="24" height="24"/>
           </template>
         </el-input>
-        <el-select v-model="addForm.roleId" :placeholder="$t('roleDesc')">
+        <el-select v-lens v-model="addForm.roleId" :placeholder="$t('roleDesc')">
           <el-option v-for="item in roleList" :label="item.name" :value="item.roleId" :key="item.roleId"/>
         </el-select>
         <el-date-picker
@@ -395,27 +403,26 @@ function openAdd() {
 
 <style scoped lang="scss">
 .reg-key {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   overflow: hidden;
 }
 
 .scrollbar {
-  height: calc(100% - 48px);
+  min-height: 0;
   position: relative;
-  background: var(--settings-page-background);
-  @media (max-width: 372px) {
-    height: calc(100% - 85px);
-  }
 
   .code-box {
     padding: 15px 15px 25px 15px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 15px;
 
     .code-item {
-      background: var(--el-bg-color);
-      border-radius: 8px;
+      background: var(--field-glass);
+      border-radius: 16px;
       border: 1px solid var(--el-border-color);
       transition: all 200ms;
       padding: 15px;
@@ -540,7 +547,7 @@ function openAdd() {
 .header-actions {
   padding: 9px 15px;
   display: flex;
-  gap: 18px;
+  gap: 8px;
   flex-wrap: wrap;
   align-items: center;
   box-shadow: inset 0 -1px 0 0 rgba(100, 121, 143, 0.12);

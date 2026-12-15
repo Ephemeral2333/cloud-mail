@@ -141,15 +141,6 @@ body {
     letter-spacing: -.03em;
 }
 .layout .header .toolbar { margin-left: auto; gap: 12px; }
-.theme-toggle, .layout .toolbar .avatar, .layout .header .header-btn > button,
-.layout .header .search-placeholder {
-    background: var(--field-glass);
-    border-radius: 999px;
-    color: var(--aside-text);
-    box-shadow: var(--glass-edge), 0 3px 10px #0b37630c;
-    backdrop-filter: blur(16px) saturate(130%);
-    transition: background .18s;
-}
 .theme-toggle, .layout .header-btn > button {
     width: 40px;
     height: 40px;
@@ -157,10 +148,6 @@ body {
     place-items: center;
     flex: none;
     cursor: pointer;
-}
-.theme-toggle:hover, .layout .header .toolbar .avatar:hover,
-.layout .header .header-btn > button:hover, .layout .header .search-placeholder:hover {
-    background: var(--mail-paper);
 }
 .layout .toolbar .avatar { padding: 4px; gap: 2px; }
 .layout .header .toolbar .avatar .avatar-text {
@@ -171,28 +158,14 @@ body {
     font-size: 15px;
 }
 .layout .header .toolbar .avatar .setting-icon { margin-right: 2px; width: 18px; }
-.layout .header .search-panel-shell { background: transparent; }
 @media (min-width: 768px) {
     .layout .header-btn { flex: none; max-width: 42%; }
-    .layout .header :is(.email-search, .all-email-search) {
-        position: relative;
-        inset: auto;
-        transform: none;
-        flex: 0 1 510px;
-        width: auto;
-        min-width: 200px;
-        height: 44px;
-    }
-    .layout .header .search-placeholder { height: 44px; padding: 0 18px; gap: 12px; }
-    .layout .header .search-placeholder-text { font-size: 14px; }
 }
 
 .layout .email-container .header-actions {
-    background: var(--field-glass);
+    background: var(--toolbar-tint);
     box-shadow: var(--header-actions-border);
 }
-.layout .header-actions .read-all { color: var(--nav-active); font-weight: 500; }
-.layout .header-actions .read-all:hover { text-decoration: underline; }
 .layout .email-row .title, .layout .email-row .title > div { min-width: 0; }
 .layout .email-row .email-time, .layout .email-row .phone-time {
     color: var(--secondary-text-color);
@@ -203,19 +176,7 @@ body {
 .layout .email-row[data-checked=true] { background: var(--choose-account-background); }
 .layout .email-row .pc-star { color: var(--secondary-text-color); }
 .layout .email-container .email-count { color: var(--secondary-text-color); font-size: 13px; }
-.layout .email-container .el-checkbox {
-    --el-checkbox-input-border: 1px solid color-mix(in srgb, var(--secondary-text-color) 52%, transparent);
-    --el-checkbox-bg-color: var(--field-glass);
-    --el-checkbox-border-radius: 5px;
-}
 .layout .email-container .scroll .noLoading { font-size: 12px; padding-top: 20px; }
-.el-dialog, .el-popper.detail-dropdown {
-    --el-dialog-border-radius: 22px;
-    background: var(--mail-paper);
-    border: 1px solid var(--glass-line);
-    backdrop-filter: blur(28px);
-}
-.el-button { font-weight: 500; }
 @media (max-width: 1024px) {
     html:root { --gutter: 12px; --bar-height: 68px; --rail-width: min(280px, calc(100vw - 52px)); }
     .layout .aside { background: var(--mail-paper); }
@@ -231,8 +192,6 @@ body {
     .layout .toolbar .avatar { padding: 2px; }
     .layout .main-box, .layout .main-view { border-radius: 18px; }
     .layout .email-container .header-actions { padding-block: 5px; gap: 10px; }
-    .layout .email-container .header-left { column-gap: 12px; }
-    .layout .header .search-panel-shell { position: absolute; top: calc(100% + 6px); left: 50%; }
 }
 @media (prefers-reduced-transparency: reduce) {
     html:root { --mail-paper: var(--el-bg-color); --field-glass: var(--el-fill-color-light); --rail-glass: var(--mail-paper); }

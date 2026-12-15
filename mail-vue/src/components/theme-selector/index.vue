@@ -60,8 +60,10 @@ function selectTheme(dark, event) {
 .theme-card {
   min-width: 0;
   padding: 8px;
-  border: 1px solid var(--el-border-color);
-  border-radius: 8px;
+  border: 1px solid var(--glass-rim);
+  border-radius: 18px;
+  background: var(--control-glass);
+  box-shadow: var(--control-edge);
   cursor: pointer;
 
   &:hover,
@@ -70,7 +72,7 @@ function selectTheme(dark, event) {
   }
 
   &.is-selected {
-    box-shadow: 0 0 0 1px var(--el-color-primary);
+    box-shadow: var(--control-edge), 0 0 0 2px var(--el-color-primary-light-7);
   }
 
   &:has(input:focus-visible) {
@@ -84,8 +86,8 @@ function selectTheme(dark, event) {
   aspect-ratio: 1.6;
   overflow: hidden;
   border: 1px solid #dfe1e5;
-  border-radius: 4px;
-  background: linear-gradient(#e3f4ff, #fafcff);
+  border-radius: 11px;
+  background: linear-gradient(#e3f4ff70, #fafcff55), url("../../alpine-lake.jpg") center / cover;
 
   i {
     display: block;
@@ -100,7 +102,8 @@ function selectTheme(dark, event) {
     gap: 8px;
     width: 28%;
     padding: 12px 6px;
-    background: #c9e1fa;
+    background: #eaf6ff99;
+    backdrop-filter: blur(5px);
 
     i:first-child {
       background: #0964df;
@@ -113,6 +116,9 @@ function selectTheme(dark, event) {
     align-content: start;
     gap: 12px;
     padding: 12px;
+    margin: 6px;
+    border-radius: 6px;
+    background: #f9fcffba;
 
     i:first-child {
       width: 55%;
@@ -120,7 +126,8 @@ function selectTheme(dark, event) {
   }
 
   &.preview-dark {
-    background: #192c47;
+    background: linear-gradient(#101e3688, #101e36aa), url("../../alpine-lake.jpg") center / cover;
+    .preview-main { background: #112440c7; }
     border-color: #45474b;
 
     i {
@@ -128,7 +135,7 @@ function selectTheme(dark, event) {
     }
 
     .preview-sidebar {
-      background: #101e36;
+      background: #101e36aa;
 
       i:first-child {
         background: #8aafff;

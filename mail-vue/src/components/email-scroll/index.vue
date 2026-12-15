@@ -9,16 +9,22 @@
       >
       </el-checkbox>
       <div class="header-left" :style="'padding-left:' + actionLeft">
-
-        <Icon class="icon reload" icon="ion:reload" width="18" height="18" @click="refresh"/>
-        <button v-if="showUnread" type="button" class="read-all" @click="handleReadAll">{{ t('markAllRead') }}</button>
+        <button v-lens.press type="button" class="glass-icon" :aria-label="t('refresh')" @click="refresh">
+          <Icon icon="ion:reload" width="17" height="17"/>
+        </button>
+        <button v-if="showUnread" v-lens.press type="button" class="read-all" @click="handleReadAll">
+          <Icon icon="fluent:mail-read-20-regular" width="18" height="18"/>
+          {{ t('markAllRead') }}
+        </button>
         <slot name="first"></slot>
-        <Icon v-perm="'email:delete'" class="icon delete" icon="uiw:delete" width="16" height="16"
-              v-if="getSelectedMailsIds().length > 0"
-              @click="handleDelete"/>
-        <Icon v-perm="'email:delete'" class="icon delete" icon="fluent:mail-read-20-regular" width="21" height="21"
-              v-if="getSelectedMailsIds().length > 0 && showUnread"
-              @click="handleRead"/>
+        <template v-if="getSelectedMailsIds().length">
+          <button v-perm="'email:delete'" type="button" class="glass-icon" :aria-label="t('delete')" @click="handleDelete">
+            <Icon icon="uiw:delete" width="16" height="16"/>
+          </button>
+          <button v-if="showUnread" v-perm="'email:delete'" type="button" class="glass-icon" :aria-label="t('markAsRead')" @click="handleRead">
+            <Icon icon="fluent:mail-read-20-regular" width="20" height="20"/>
+          </button>
+        </template>
       </div>
 
       <div class="header-right">
@@ -1345,39 +1351,32 @@ function renderHighlight(value) {
     flex-wrap: wrap;
     align-items: center;
     position: relative;
-    column-gap: 20px;
+    column-gap: 8px;
     row-gap: 8px;
     padding-left: 2px;
-    color: var(--el-text-color-primary);;
+    color: var(--el-text-color-primary);
   }
 
   .header-right {
     display: grid;
     grid-template-columns: auto auto;
-    align-items: start;
+    align-items: center;
     height: 100%;
-    color: var(--el-text-color-primary);;
+    color: var(--el-text-color-primary);
 
     .email-count {
       white-space: nowrap;
-      margin-top: 6px;
     }
   }
 
-  .icon {
-    font-size: 18px;
-    cursor: pointer;
-  }
-
   .read-all {
-    padding: 0;
-    color: var(--el-text-color-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 13px;
     font-size: 13px;
     cursor: pointer;
-  }
-
-  .reload {
-    margin-left: 2px;
   }
 
 }

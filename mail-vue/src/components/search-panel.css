@@ -1,0 +1,116 @@
+.email-search, .all-email-search {
+  position: relative;
+  flex: 0 1 510px;
+  min-width: 200px;
+  height: 44px;
+  z-index: 10;
+}
+
+.search-placeholder {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 12px;
+  padding-inline: 18px;
+  cursor: text;
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.search-placeholder-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.has-search-text { color: var(--el-text-color-primary); }
+.mobile-search-button.el-button { display: none; }
+
+.search-panel-shell {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  z-index: 1001;
+  width: 100%;
+}
+
+.search-panel {
+  max-height: calc(100dvh - 38px);
+  overflow: auto;
+  padding: 14px;
+  border-radius: 24px;
+  background: var(--glass-overlay);
+  backdrop-filter: var(--overlay-blur);
+  box-shadow: var(--overlay-shadow);
+  font-size: 14px;
+  text-align: left;
+  color: var(--el-text-color-primary);
+}
+
+.search-panel-fade-enter-active, .search-panel-fade-leave-active {
+  transition: opacity .18s, transform .18s;
+}
+.search-panel-fade-enter-from, .search-panel-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.search-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.search-actions .el-button { min-width: 78px; height: 36px; }
+.search-content { margin: 16px 2px 0; }
+.search-content-title, .search-date-label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.search-type-title { margin-top: 18px; }
+.search-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.search-options :deep(.el-radio-button__inner) { padding-inline: 12px; }
+.search-date-range {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.search-date-field { flex: 1; min-width: 0; }
+.search-date-field :deep(.el-date-editor) { width: 100%; }
+.search-input :deep(.el-input__wrapper) {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+
+@media (max-width: 767px) {
+  .email-search, .all-email-search {
+    position: static;
+    flex: none;
+    min-width: 0;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+  }
+  .search-placeholder { display: none; }
+  .mobile-search-button.el-button {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .search-panel-shell {
+    top: calc(100% + 6px);
+    left: 50%;
+    width: min(450px, calc(100vw - 24px));
+    translate: -50% 0;
+  }
+  .search-panel { max-height: calc(100dvh - 82px); }
+}
+@media (max-width: 365px) {
+  .search-date-range { flex-direction: column; }
+}

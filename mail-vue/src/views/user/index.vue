@@ -1,7 +1,9 @@
 <template>
   <div class="user-box">
     <div class="header-actions">
-      <Icon class="icon" icon="ion:add-outline" width="23" height="23" @click="openAdd"/>
+      <button type="button" class="glass-icon" :aria-label="$t('add')" @click="openAdd">
+        <Icon icon="ion:add-outline" width="18" height="18"/>
+      </button>
       <div class="search">
         <el-input
             v-model="params.email"
@@ -10,20 +12,25 @@
         >
         </el-input>
       </div>
-      <el-select v-model="params.status" placeholder="Select" class="status-select"
+      <el-select v-lens v-model="params.status" placeholder="Select" class="status-select"
                  :style="`width: ${locale === 'en' ? 95 : 80 }px`">
         <el-option :key="-1" :label="$t('all')" :value="-1"/>
         <el-option :key="0" :label="$t('active')" :value="0"/>
         <el-option :key="1" :label="$t('banned')" :value="1"/>
         <el-option :key="-2" :label="$t('deleted')" :value="-2"/>
       </el-select>
-      <Icon class="icon" icon="iconoir:search" @click="search" width="20" height="20"/>
-      <Icon class="icon" @click="changeTimeSort" icon="material-symbols-light:timer-arrow-down-outline"
-            v-if="params.timeSort === 1" width="28" height="28"/>
-      <Icon class="icon" @click="changeTimeSort" icon="material-symbols-light:timer-arrow-up-outline" v-else width="28"
-            height="28"/>
-      <Icon class="icon" icon="ion:reload" width="18" height="18" @click="refresh"/>
-      <Icon class="icon" icon="uiw:delete" width="16" height="16" @click="delUser"/>
+      <button type="button" class="glass-icon" :aria-label="$t('search')" @click="search">
+        <Icon icon="iconoir:search" width="18" height="18"/>
+      </button>
+      <button type="button" class="glass-icon" :aria-label="$t('toggleSort')" @click="changeTimeSort">
+        <Icon :icon="params.timeSort === 1 ? 'material-symbols-light:timer-arrow-down-outline' : 'material-symbols-light:timer-arrow-up-outline'" width="22" height="22"/>
+      </button>
+      <button type="button" class="glass-icon" :aria-label="$t('refresh')" @click="refresh">
+        <Icon icon="ion:reload" width="18" height="18"/>
+      </button>
+      <button type="button" class="glass-icon" :aria-label="$t('delete')" @click="delUser">
+        <Icon icon="uiw:delete" width="18" height="18"/>
+      </button>
     </div>
     <el-scrollbar ref="scrollbarRef" class="scrollbar">
       <div>
@@ -155,7 +162,7 @@
     <el-dialog class="dialog" v-model="setTypeShow" :title="$t('changePerm')" @closed="resetUserForm">
       <div class="dialog-box">
         <el-input disabled :model-value="$t('admin')" v-if="userForm.type === 0"/>
-        <el-select v-else v-model="userForm.type" placeholder="Select">
+        <el-select v-lens v-else v-model="userForm.type" placeholder="Select">
           <el-option v-for="item in roleList" :label="item.name" :value="item.roleId" :key="item.roleId"/>
         </el-select>
         <el-button :disabled="userForm.type === 0" class="btn" :loading="settingLoading" type="primary" @click="setType"
@@ -191,7 +198,7 @@
           </template>
         </el-input>
         <el-input type="password" v-model="addForm.password" :placeholder="$t('password')" @keyup.enter="submit"/>
-        <el-select v-model="addForm.type" :placeholder="$t('perm')">
+        <el-select v-lens v-model="addForm.type" :placeholder="$t('perm')">
           <el-option v-for="item in roleList" :label="item.name" :value="item.roleId" :key="item.roleId"/>
         </el-select>
         <el-button class="btn" type="primary" @click="submit" :loading="addLoading"
@@ -1088,6 +1095,9 @@ function adjustWidth() {
 }
 
 .user-box {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   height: 100%;
 }
@@ -1113,7 +1123,7 @@ function adjustWidth() {
 .header-actions {
   padding: 9px 15px;
   display: flex;
-  gap: 15px;
+  gap: 8px;
   flex-wrap: wrap;
   align-items: center;
   box-shadow: var(--header-actions-border);
@@ -1157,10 +1167,7 @@ function adjustWidth() {
 .scrollbar {
   width: 100%;
   overflow: auto;
-  height: calc(100% - 50px);
-  @media (max-width: 464px) {
-    height: calc(100% - 90px);
-  }
+  min-height: 0;
 }
 
 .details {

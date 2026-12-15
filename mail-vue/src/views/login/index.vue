@@ -39,7 +39,7 @@
           </el-input>
           <el-input v-model="form.password" :placeholder="$t('password')" type="password" autocomplete="off" @keyup.enter="submit">
           </el-input>
-          <el-button class="btn" type="primary" @click="submit" :loading="loginLoading"
+          <el-button v-lens.press class="btn" type="primary" @click="submit" :loading="loginLoading"
           >{{ $t('loginBtn') }}
           </el-button>
           <el-button v-for="p in oauthProviders" :key="p.key" class="btn" style="margin-top: 10px" @click="oauthLogin(p.key)">
@@ -93,7 +93,7 @@
           >
             <span style="font-size: 12px;color: #F56C6C" v-if="botJsError">{{ $t('verifyModuleFailed', {action: $t('regBtn')}) }}</span>
           </div>
-          <el-button class="btn" style="margin: 0" type="primary" @click="submitRegister" :loading="registerLoading"
+          <el-button v-lens.press class="btn" style="margin: 0" type="primary" @click="submitRegister" :loading="registerLoading"
           >{{ $t('regBtn') }}
           </el-button>
           <el-button v-for="p in oauthProviders" :key="p.key" class="btn" style="margin-top: 10px" @click="oauthLogin(p.key)">
@@ -139,7 +139,7 @@
                   type="text" autocomplete="off" @keyup.enter="bind"/>
         <el-input v-if="settingStore.settings.regKey === 2" v-model="bindForm.code"
                   :placeholder="$t('regKeyOptional')" type="text" autocomplete="off" @keyup.enter="bind"/>
-        <el-button class="btn" type="primary" @click="bind" :loading="bindLoading"
+        <el-button v-lens.press class="btn" type="primary" @click="bind" :loading="bindLoading"
         >绑定
         </el-button>
       </div>
@@ -720,12 +720,11 @@ function submitRegister() {
   }
 
   .btn {
+    border-radius: 24px;
     font-size: 16px;
     font-weight: 600;
   }
-  .btn.el-button--primary {
-    box-shadow: inset 0 1px 1px #ffffff7a, 0 5px 14px #0964df30;
-  }
+
 
   .switch {
     margin-top: 22px;
@@ -749,9 +748,7 @@ function submitRegister() {
       padding-inline: 15px;
     }
   }
-  .email-input :deep(.el-input__wrapper) {
-    border-radius: 14px 0 0 14px;
-  }
+
 }
 
 :deep(.el-select-dropdown__item) {
@@ -810,11 +807,10 @@ function submitRegister() {
   padding: 0 !important;
   padding-left: 8px !important;
   padding-right: 4px !important;
-  background: var(--field-glass);
-  border-radius: 0 14px 14px 0;
+
   max-width: 55%;
   > div { min-width: 0; }
-  box-shadow: inset 0 0 0 1px var(--glass-line);
+
 }
 
 :deep(.el-button+.el-button) {

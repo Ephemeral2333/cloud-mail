@@ -7,6 +7,7 @@
     <div v-perm="'email:send'" class="writer-box">
       <el-button
         class="writer"
+        v-lens.press
         size="default"
         :aria-label="$t('compose')"
         @click="openSend"
@@ -44,7 +45,7 @@
         popper-class="detail-dropdown"
         @visible-change="userCardVisible = $event"
       >
-        <div class="avatar">
+        <div class="avatar" v-lens>
           <div class="avatar-text">
             <div>{{ formatName(userStore.user.email) }}</div>
           </div>
@@ -383,8 +384,7 @@ onBeforeUnmount(() => {
     padding-bottom: 10px;
 
     .el-button {
-      border-radius: 6px;
-      height: 28px;
+      height: 34px;
       width: 100%;
     }
   }
@@ -435,15 +435,6 @@ onBeforeUnmount(() => {
       height: 32px;
       padding: 0;
       border: none;
-      background: transparent;
-      box-shadow: none;
-      --el-button-bg-color: transparent;
-      --el-button-border-color: transparent;
-      --el-button-hover-bg-color: transparent;
-      --el-button-hover-border-color: transparent;
-      --el-button-active-bg-color: transparent;
-      --el-button-active-border-color: transparent;
-      --el-button-outline-color: transparent;
     }
   }
 }

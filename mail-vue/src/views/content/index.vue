@@ -1,14 +1,24 @@
 <template>
   <div class="box">
     <div class="header-actions">
-      <Icon class="icon" icon="material-symbols-light:arrow-back-ios-new" width="20" height="20" @click="handleBack"/>
-      <Icon v-perm="'email:delete'" class="icon" icon="uiw:delete" width="16" height="16" @click="handleDelete"/>
-      <span class="star" v-if="emailStore.contentData.showStar">
-        <Icon class="icon" @click="changeStar" v-if="email.isStar" icon="fluent-color:star-16" width="20" height="20"/>
-        <Icon class="icon" @click="changeStar" v-else icon="solar:star-line-duotone" width="18.5" height="18.5"/>
-      </span>
-      <Icon class="icon" v-if="emailStore.contentData.showReply" v-perm="'email:send'"  @click="openReply" icon="fluent-mdl2:reply" width="19" height="19" />
-      <Icon class="icon" v-if="emailStore.contentData.showReply" v-perm="'email:send'"  @click="openForward" icon="iconoir:arrow-up-right" width="20" height="20" />
+      <button type="button" class="glass-icon" :aria-label="t('back')" @click="handleBack">
+        <Icon icon="material-symbols-light:arrow-back-ios-new" width="19" height="19"/>
+      </button>
+      <button v-perm="'email:delete'" type="button" class="glass-icon" :aria-label="t('delete')" @click="handleDelete">
+        <Icon icon="uiw:delete" width="16" height="16"/>
+      </button>
+      <button v-if="emailStore.contentData.showStar" type="button" class="glass-icon" :aria-label="t('star')"
+              :aria-pressed="!!email.isStar" @click="changeStar">
+        <Icon :icon="email.isStar ? 'fluent-color:star-16' : 'solar:star-line-duotone'" width="20" height="20"/>
+      </button>
+      <template v-if="emailStore.contentData.showReply">
+        <button v-perm="'email:send'" type="button" class="glass-icon" :aria-label="t('reply')" @click="openReply">
+          <Icon icon="fluent-mdl2:reply" width="19" height="19"/>
+        </button>
+        <button v-perm="'email:send'" type="button" class="glass-icon" :aria-label="t('forward')" @click="openForward">
+          <Icon icon="iconoir:arrow-up-right" width="20" height="20"/>
+        </button>
+      </template>
     </div>
     <div></div>
     <el-scrollbar class="scrollbar">
@@ -334,23 +344,12 @@ const handleDelete = () => {
   padding: 9px 15px 9px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
   box-shadow: var(--header-actions-border);
-  font-size: 18px;
-  .star {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 21px;
-  }
-  .icon {
-    cursor: pointer;
-  }
 }
 
-
 .scrollbar {
-  height: calc(100% - 38px);
+  height: calc(100% - 50px);
   width: 100%;
 }
 

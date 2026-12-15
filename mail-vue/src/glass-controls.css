@@ -1,0 +1,259 @@
+/* Element Plus teleports menus to body, outside the mail layout. */
+:root {
+    --glass-rim: rgb(58 107 158 / 26%);
+    --glass-flare: rgb(255 255 255 / 96%);
+    --glass-shade: rgb(31 89 160 / 16%);
+    --control-glass: linear-gradient(160deg, #ffffffed, #f3f9ff91 49%, #d5eaff99 88%, #f4fcffcf);
+    --field-wash: linear-gradient(173deg, #deedfb88, #ffffffc2 85%);
+    --toolbar-tint: linear-gradient(110deg, #dcf1ff75, #ffffff50);
+    --glass-overlay: linear-gradient(145deg, #fbfdffdc, #e6f2ffcb);
+    --control-ink: #183e67;
+    --control-edge: inset 0 1px 1px var(--glass-flare), inset 0 -1px 2px var(--glass-shade),
+        inset 1px 0 1px var(--glass-flare), 0 2px 5px #0a3e7d12;
+    --overlay-blur: blur(26px) saturate(155%);
+    --overlay-shadow: var(--glass-edge), 0 0 0 1px var(--glass-rim), 0 16px 46px #071c432b;
+    --control-blue: linear-gradient(176deg, #429effed 0%, #0663e4f7 34%, #0553cdec 72%, #267cfad9);
+    --blue-edge: inset 0 1px 1px #ffffffad, inset 0 -2px 3px #00299c40,
+        inset 0 0 0 1px #ffffff35, 0 3px 8px #065ed028;
+    --glass-focus: 0 0 0 1px var(--el-color-primary), 0 0 0 4px color-mix(in srgb, var(--el-color-primary) 18%, transparent);
+}
+html.dark {
+    --glass-rim: rgb(175 210 255 / 30%);
+    --glass-flare: rgb(229 244 255 / 28%);
+    --glass-shade: rgb(2 13 34 / 44%);
+    --control-glass: linear-gradient(160deg, #608cc166, #32547d8c 46%, #1c365699 82%, #4a80b670);
+    --field-wash: linear-gradient(165deg, #091d39b8, #304e7580);
+    --toolbar-tint: linear-gradient(110deg, #47648855, #10234255);
+    --glass-overlay: linear-gradient(150deg, #253e5dd9, #0c1d34dc);
+    --control-ink: #e1eeff;
+    --control-blue: linear-gradient(175deg, #61baffe6, #1f7af2eb 34%, #075bced9 72%, #3186efe6);
+}
+
+/* LiquidGlassJS supplies the lens. Keep the same finish on CSS-only controls. */
+body :is(.glass-icon, .theme-toggle, .header-btn > button, .toolbar .avatar, .search-placeholder,
+    .read-all, .close-compose, .address-toggle, button.edit-name, .el-button:not(.is-text, .is-link),
+    .el-radio-button .el-radio-button__inner) {
+    --finish: var(--control-glass);
+    --edge: var(--control-edge);
+    --rim: var(--glass-rim);
+    --ink: var(--control-ink);
+    background: var(--finish);
+    box-shadow: var(--edge);
+    color: var(--ink);
+    border: 1px solid var(--rim);
+    border-radius: 999px;
+    font-weight: 500;
+    transition: filter .16s ease, border-color .16s ease, scale .16s ease, box-shadow .16s ease;
+}
+/* Override only the inline paint supplied by the lens, leaving its SVG filter intact. */
+body [data-liquid-glass]:is(button, .avatar) {
+    background: var(--finish) !important;
+    box-shadow: var(--edge) !important;
+}
+body :is(.el-button.el-button--primary:not(.is-text, .is-link), .el-radio-button.is-active .el-radio-button__inner, .compose-bar) {
+    --finish: var(--control-blue);
+    --edge: var(--blue-edge);
+    --rim: #0a66cf99;
+    --ink: white;
+}
+body .el-button.el-button--danger {
+    --finish: linear-gradient(170deg, #ff8b8b, #d33648 45%, #b62438);
+    --rim: #b0273c80;
+    --ink: white;
+}
+body .el-button-group > .el-button:not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; }
+body .el-button-group > .el-button:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
+body .el-radio-group:not(.search-options) .el-radio-button + .el-radio-button { margin-left: 5px; }
+body .el-radio-group .el-radio-button .el-radio-button__inner {
+    border-inline-start: 1px solid var(--rim);
+    border-radius: 999px;
+    box-shadow: var(--edge);
+}
+body .el-radio-group .el-radio-button.is-active .el-radio-button__inner { color: white; }
+body .glass-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    cursor: pointer;
+}
+body .write-box .address-toggle, body .settings-page button.edit-name {
+    padding: 3px 9px;
+    font-size: 13px;
+    line-height: 1.25;
+}
+body button.edit-name { color: var(--nav-active); }
+body .el-button:not(.is-link, .is-text).is-disabled,
+body .el-radio-button.is-disabled .el-radio-button__inner {
+    opacity: .55;
+    filter: saturate(.35);
+    cursor: not-allowed;
+}
+@media (hover: hover) {
+    body :is(.el-button, .glass-icon, .theme-toggle, .header-btn > button, .toolbar .avatar,
+        .search-placeholder, .read-all, .close-compose, .address-toggle, button.edit-name,
+        .el-radio-button:not(.is-disabled) .el-radio-button__inner):hover:not(:disabled, .is-loading, .is-disabled) {
+        filter: saturate(1.24) brightness(1.05);
+        border-color: var(--el-color-primary-light-3);
+    }
+}
+body :is(.el-button, .glass-icon, .close-compose, .address-toggle, button.edit-name,
+    .el-radio-button:not(.is-disabled) .el-radio-button__inner):active:not(:disabled, .is-loading, [data-liquid-glass]) {
+    scale: .96;
+}
+body :is(button, .avatar):focus-visible,
+body .el-radio-button:has(input:focus-visible) .el-radio-button__inner {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: 2px;
+}
+
+/* Recessed fields and joined domain / number inputs. */
+body :is(.el-input .el-input__wrapper, .el-select .el-select__wrapper, .el-textarea .el-textarea__inner,
+    .el-input-tag, .el-date-editor.el-range-editor, .el-input-group__append, .el-input-group__prepend) {
+    background: var(--field-wash);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 2px 4px #0b45860c,
+        inset 0 -2px 2px var(--glass-flare), 0 1px 1px #ffffff24;
+    transition: box-shadow .16s ease;
+}
+body .el-select .el-select__wrapper { border-radius: 999px; background: var(--control-glass); }
+body .el-select[data-liquid-glass] { border-radius: 999px; }
+body .el-select__placeholder:not(.is-transparent), body .language-select .el-select__placeholder { color: var(--control-ink); }
+body .el-select .el-select__caret, body .el-input .el-input__icon { color: var(--secondary-text-color); }
+body .el-input-group--append .el-input__wrapper, body .el-input-group .el-input-group__prepend {
+    border-radius: 14px 0 0 14px;
+}
+body .el-input-group--prepend .el-input__wrapper, body .el-input-group .el-input-group__append {
+    border-radius: 0 14px 14px 0;
+}
+body .el-input-group .el-input-group__append, body .el-input-group .el-input-group__prepend,
+body .el-input-number :is(.el-input-number__increase, .el-input-number__decrease) {
+    background: var(--control-glass);
+    color: var(--control-ink);
+}
+body .el-input-number:not(.is-controls-right) .el-input-number__decrease { border-radius: 13px 0 0 13px; }
+body .el-input-number:not(.is-controls-right) .el-input-number__increase { border-radius: 0 13px 13px 0; }
+body :is(.el-input:not(.is-disabled) .el-input__wrapper, .el-select__wrapper:not(.is-disabled),
+    .el-input-tag:not(.is-disabled), .el-range-editor:not(.is-disabled)):hover {
+    box-shadow: var(--control-edge), inset 0 0 0 1px var(--el-color-primary-light-3);
+}
+body :is(.el-input .el-input__wrapper.is-focus, .el-select .el-select__wrapper.is-focused,
+    .el-input-tag.is-focused, .el-textarea .el-textarea__inner:focus, .el-range-editor.is-active,
+    .el-input-group__append:focus-within) {
+    box-shadow: var(--glass-focus);
+}
+body :is(.el-input, .el-select, .el-textarea, .el-range-editor) :is(input, textarea):focus-visible { outline: none; }
+body .el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
+    box-shadow: inset 0 0 0 1px var(--el-color-danger);
+}
+body :is(.el-input.is-disabled .el-input__wrapper, .el-select__wrapper.is-disabled, .el-input-tag.is-disabled) {
+    background: var(--el-fill-color-light);
+    opacity: .7;
+}
+
+/* Compact selection controls share the same rim without a filter on every mail row. */
+body :is(.el-checkbox__inner, .el-radio__inner, .theme-caption input, .el-switch__core) {
+    background: var(--control-glass);
+    border: 1px solid color-mix(in srgb, var(--secondary-text-color) 64%, transparent);
+    box-shadow: var(--control-edge);
+}
+body .el-checkbox .el-checkbox__inner { border-radius: 5px; }
+body .theme-caption input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+body .theme-caption input:checked {
+    background: radial-gradient(circle, white 25%, transparent 30%), var(--control-blue);
+    border-color: #1974ee;
+}
+body :is(.el-checkbox__input.is-checked, .el-checkbox__input.is-indeterminate) .el-checkbox__inner,
+body .el-radio__input.is-checked .el-radio__inner,
+body .el-switch.is-checked .el-switch__core {
+    background: var(--control-blue);
+    border-color: #1676e8;
+    box-shadow: inset 0 1px 2px #ffffff85, 0 2px 5px #0670e336;
+}
+body .el-checkbox__input.is-checked .el-checkbox__inner::after { border-color: white; }
+body .el-checkbox__input.is-indeterminate .el-checkbox__inner::before,
+body .el-radio__input.is-checked .el-radio__inner::after { background: white; }
+body .el-switch .el-switch__core {
+    background: linear-gradient(#7d94b356, #a6bad450);
+    box-shadow: inset 0 1px 4px var(--glass-shade), inset 0 -1px 1px var(--glass-flare);
+}
+body .el-switch .el-switch__action {
+    background: linear-gradient(150deg, #fff 35%, #d1e5ff);
+    box-shadow: inset 0 0 0 1px #ffffffb3, 0 1px 4px #173e7959;
+}
+body :is(.el-checkbox, .el-radio).is-disabled { opacity: .55; }
+body :is(.el-switch, .el-checkbox, .el-radio):has(input:focus-visible) :is(.el-switch__core, .el-checkbox__inner, .el-radio__inner) {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: 2px;
+}
+
+/* Menus, confirmation dialogs, date picker and pagination. */
+body :is(.el-dialog, .el-message-box, .el-popper.is-light:is(.el-select__popper, .el-dropdown__popper, .el-picker__popper, .el-popover)) {
+    background: var(--glass-overlay);
+    border: 1px solid var(--glass-line);
+    border-radius: 18px;
+    backdrop-filter: var(--overlay-blur);
+    box-shadow: var(--overlay-shadow);
+}
+body .el-dialog { --el-dialog-border-radius: 22px; }
+body .el-dialog__headerbtn, body .el-message-box__headerbtn {
+    width: 30px;
+    height: 30px;
+    right: 12px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--control-glass);
+    box-shadow: var(--control-edge);
+    border-radius: 50%;
+}
+body .el-picker-panel .el-picker-panel__icon-btn {
+    border-radius: 50%;
+    background: var(--control-glass);
+    box-shadow: var(--control-edge);
+    width: 24px;
+    height: 24px;
+    margin: 0 2px;
+}
+body .el-popper.is-light :is(.el-dropdown-menu, .el-picker-panel, .el-picker-panel__footer,
+    .el-date-picker__header, .el-select-dropdown, .el-select-dropdown__wrap) {
+    background: transparent;
+    border-radius: inherit;
+}
+body .el-popper.is-light .el-popper__arrow::before { background: var(--glass-overlay); }
+body :is(.el-dropdown-menu, .el-select-dropdown__list) { padding-block: 6px; }
+body :is(.el-dropdown-menu__item, .el-select-dropdown__item) {
+    margin-inline: 5px;
+    border-radius: 12px;
+}
+body .el-select-dropdown__item.is-selected,
+body .el-dropdown-menu__item:not(.is-disabled):is(:focus, :hover),
+body .el-select-dropdown__item.is-hovering:not(.is-disabled) {
+    background: var(--control-glass);
+    box-shadow: var(--control-edge);
+    color: var(--nav-active);
+}
+body .el-pagination :is(button, .el-pager li) {
+    border-radius: 999px;
+    background: var(--control-glass);
+    box-shadow: var(--control-edge);
+}
+body .el-pagination .el-pager li.is-active { background: var(--control-blue); color: white; }
+@media (prefers-reduced-motion: reduce) {
+    body button:active, body .el-radio-button .el-radio-button__inner:active { scale: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    html:root {
+        --control-glass: var(--el-fill-color-light);
+        --control-blue: #0964df;
+        --field-wash: var(--el-bg-color);
+        --glass-overlay: var(--el-bg-color-overlay);
+        --overlay-blur: none;
+    }
+}

@@ -27,7 +27,7 @@
               <div class="setting-item">
                 <div><span>{{ $t('regKey') }}</span></div>
                 <div>
-                  <el-select
+                  <el-select v-lens
                       @change="change"
                       :style="`width: ${ locale === 'en' ?  100 : 80 }px;`"
                       v-model="setting.regKey"
@@ -154,7 +154,7 @@
                   </el-tooltip>
                 </div>
                 <div>
-                  <el-select
+                  <el-select v-lens
                       @change="change"
                       :style="`width: ${ locale === 'en' ? 100 : 80 }px;`"
                       v-model="setting.autoRefresh"
@@ -310,7 +310,7 @@
                   <el-button class="opt-button" size="small" type="primary" @click="openRegVerifyCount">
                     <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
                   </el-button>
-                  <el-select
+                  <el-select v-lens
                       @change="change"
                       :style="`width: ${ locale === 'en' ? 100 : 80 }px;`"
                       v-model="setting.registerVerify"
@@ -329,7 +329,7 @@
                   <el-button class="opt-button" size="small" type="primary" @click="openAddVerifyCount">
                     <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
                   </el-button>
-                  <el-select
+                  <el-select v-lens
                       @change="change"
                       :style="`width: ${ locale === 'en' ? 100 : 80 }px;`"
                       v-model="setting.addEmailVerify"
@@ -490,7 +490,7 @@
       </el-dialog>
       <el-dialog v-model="resendTokenFormShow" :title="$t('resendToken')" width="340" @closed="cleanResendTokenForm">
         <form @submit.prevent>
-          <el-select style="margin-bottom: 15px" v-model="resendTokenForm.domain" placeholder="Select">
+          <el-select v-lens style="margin-bottom: 15px" v-model="resendTokenForm.domain" placeholder="Select">
             <el-option
                 v-for="item in settingStore.domainList"
                 :key="item"
@@ -579,7 +579,7 @@
           <el-input tag-type="warning" :placeholder="$t('customDomainDesc')" v-model="customDomain" @keyup.enter="tgBotSave"></el-input>
           <div class="tg-msg-label">
             <span>{{t('from')}}</span>
-            <el-select  v-model="tgMsgFrom" >
+            <el-select v-lens  v-model="tgMsgFrom" >
               <el-option
                   v-for="item in tgMsgFromOption"
                   :key="item.value"
@@ -590,7 +590,7 @@
           </div>
           <div class="tg-msg-label">
             <span>{{t('recipient')}}</span>
-            <el-select  v-model="tgMsgTo" >
+            <el-select v-lens  v-model="tgMsgTo" >
               <el-option
                   v-for="item in tgMsgToOption"
                   :key="item.value"
@@ -601,7 +601,7 @@
           </div>
           <div class="tg-msg-label">
             <span>{{t('emailText')}}</span>
-            <el-select  v-model="tgMsgText" >
+            <el-select v-lens  v-model="tgMsgText" >
               <el-option
                   v-for="item in tgMsgTextOption"
                   :key="item.value"
@@ -745,7 +745,7 @@ Authorization: &lt;secret&gt;</pre>
         <form @submit.prevent>
           <el-input v-model="noticeForm.noticeTitle" :placeholder="t('titleDesc')" @keyup.enter="saveNoticePopup"/>
           <div class="notice-line-item">
-            <el-select v-model="noticeForm.noticeType">
+            <el-select v-lens v-model="noticeForm.noticeType">
               <template #prefix>
                 <span style="margin-right: 10px">{{ $t('icon') }}</span>
               </template>
@@ -755,7 +755,7 @@ Authorization: &lt;secret&gt;</pre>
               <el-option key="warning" label="Warning" value="warning"/>
               <el-option key="info" label="Info" value="info"/>
             </el-select>
-            <el-select v-model="noticeForm.noticePosition">
+            <el-select v-lens v-model="noticeForm.noticePosition">
               <template #prefix>
                 <span style="margin-right: 10px">{{ $t('position') }}</span>
               </template>
@@ -1729,7 +1729,7 @@ function editSetting(settingForm, refreshStatus = true) {
 .settings-container {
   height: 100%;
   overflow: hidden;
-  background: var(--settings-page-background) !important;
+  background: var(--mail-paper);
   position: relative;
 
   .loading {
@@ -1806,10 +1806,9 @@ function editSetting(settingForm, refreshStatus = true) {
 }
 
 .settings-card {
-  background-color: var(--el-bg-color);
-  border-radius: 6px;
-  border: 1px solid var(--el-border-color);
-  transition: all 300ms;
+  background: var(--field-glass);
+  border-radius: 20px;
+  box-shadow: var(--glass-edge), var(--mail-shadow);
   overflow: hidden;
   max-width: 900px;
   width: 100%;

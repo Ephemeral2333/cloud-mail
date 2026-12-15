@@ -1,12 +1,13 @@
 <template>
   <div ref="searchRef" class="email-search">
-    <button type="button" class="search-placeholder" :aria-expanded="visible" @click="openSearch">
+    <button v-lens type="button" class="search-placeholder" :aria-expanded="visible" @click="openSearch">
       <Icon icon="bytesize:search" width="20" height="20"/>
       <span class="search-placeholder-text" :class="{ 'has-search-text': savedSearchSummary }" :title="savedSearchSummary">
         {{ savedSearchSummary || t('searchMail') }}
       </span>
     </button>
     <el-button
+      v-lens.press
       class="mobile-search-button"
       size="default"
       :aria-label="t('searchMail')"
@@ -19,7 +20,7 @@
     </el-button>
     <Transition name="search-panel-fade" @after-enter="focusInputOnDesktop">
       <div v-if="visible" class="search-panel-shell" @click.stop>
-        <el-card class="search-panel" shadow="always">
+        <div class="search-panel">
           <div class="search-input">
             <el-input
               ref="inputRef"
@@ -65,10 +66,10 @@
             </div>
           </div>
           <div class="search-actions">
-            <el-button @click="handleReset">{{ t('reset') }}</el-button>
-            <el-button type="primary" @click="handleSearch">{{ t('search') }}</el-button>
+            <el-button v-lens.press @click="handleReset">{{ t('reset') }}</el-button>
+            <el-button v-lens.press type="primary" @click="handleSearch">{{ t('search') }}</el-button>
           </div>
-        </el-card>
+        </div>
       </div>
     </Transition>
   </div>
@@ -280,219 +281,4 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style lang="scss" scoped>
-.email-search {
-  position: absolute;
-  left: -1;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: min(450px, calc(100% - 20px));
-  height: 36px;
-  @media (max-width: 1080px) {
-    width: min(400px, calc(100% - 20px));
-  }
-}
-
-
-.search-placeholder {
-  width: 100%;
-  height: 36px;
-  border-radius: 6px;
-  box-sizing: border-box;
-}
-
-.search-placeholder {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 10px;
-  background: var(--el-fill-color-light);
-  color: var(--el-text-color-secondary);
-  text-align: left;
-  white-space: nowrap;
-  cursor: text;
-  position: relative;
-  z-index: 0;
-}
-
-.search-placeholder-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 15px;
-}
-
-.search-placeholder-text.has-search-text {
-  color: var(--el-text-color-primary);
-}
-
-.mobile-search-button {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .email-search {
-    position: static;
-    transform: none;
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-    margin-left: auto;
-  }
-
-  .search-placeholder {
-    display: none;
-  }
-
-  .mobile-search-button {
-    display: inline-flex;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
-    --el-button-bg-color: transparent;
-    --el-button-border-color: transparent;
-    --el-button-hover-bg-color: transparent;
-    --el-button-hover-border-color: transparent;
-    --el-button-active-bg-color: transparent;
-    --el-button-active-border-color: transparent;
-    --el-button-outline-color: transparent;
-  }
-
-  .email-search .search-panel-shell {
-    top: calc(100% + 8px);
-    left: 50%;
-    right: auto;
-    width: min(450px, calc(100vw - 30px));
-    translate: -50% 0;
-  }
-}
-
-.search-panel-shell {
-  position: absolute;
-  top: -4px;
-  left: 0;
-  z-index: 1001;
-  width: 100%;
-  background: var(--el-bg-color-overlay);
-}
-
-.search-panel {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  box-sizing: border-box;
-  --el-card-bg-color: var(--el-bg-color-overlay);
-  background-color: var(--el-card-bg-color) !important;
-  border-radius: 20px !important;
-  border: 1px solid var(--el-border-color) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.search-panel :deep(.el-card__body) {
-  position: relative;
-  z-index: 1;
-  padding: 3px;
-  background-color: var(--el-card-bg-color) !important;
-}
-
-.search-panel-shell {
-  box-sizing: border-box;
-}
-
-.search-panel-fade-enter-active,
-.search-panel-fade-leave-active {
-  transition: opacity 0.2s, transform 0.2s;
-}
-
-.search-panel-fade-enter-from,
-.search-panel-fade-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-
-.search-actions {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 25px;
-  padding-bottom: 15px;
-  padding-right: 15px;
-}
-
-.search-content {
-  padding: 20px 15px 0;
-}
-
-.search-content-title {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
-  color: var(--el-text-color-primary);
-  width: 100%;
-  text-align: left !important;
-}
-
-.search-options {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 8px;
-  margin-top: 8px;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.search-options :deep(.el-radio-button .el-radio-button__inner) {
-  border-radius: var(--el-border-radius-base);
-}
-
-.search-options :deep(.el-radio-button.is-active .el-radio-button__inner) {
-  box-shadow: none;
-  outline-color: var(--el-color-primary);
-}
-
-.search-date-range {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.search-date-field {
-  flex: 1;
-  min-width: 0;
-}
-
-.search-date-label {
-  margin-bottom: 4px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 20px;
-  color: var(--el-text-color-primary);
-  text-align: left;
-}
-
-.search-date-field :deep(.el-date-editor) {
-  width: 100%;
-}
-
-.search-input {
-  --el-input-bg-color: var(--el-bg-color-overlay);
-  margin: 4px -3px 0;
-  padding: 0 8px 6px;
-  border-bottom: solid 1px var(--el-border-color);
-}
-
-.search-input :deep(.el-input__wrapper),
-.search-input :deep(.el-input__wrapper.is-focus) {
-  box-shadow: none !important;
-}
-
-.search-input :deep(.el-input__inner::placeholder) {
-  font-size: 15px;
-}
-</style>
+<style scoped src="../search-panel.css"></style>

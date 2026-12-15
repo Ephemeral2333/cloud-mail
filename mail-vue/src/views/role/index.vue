@@ -1,8 +1,12 @@
 <template>
   <div class="perm-box">
     <div class="header-actions">
-      <Icon class="icon" icon="ion:add-outline" width="23" height="23" @click="openAddRole"/>
-      <Icon class="icon" icon="ion:reload" width="18" height="18" @click="refresh"/>
+      <button type="button" class="glass-icon" :aria-label="$t('add')" @click="openAddRole">
+        <Icon icon="ion:add-outline" width="18" height="18"/>
+      </button>
+      <button type="button" class="glass-icon" :aria-label="$t('refresh')" @click="refresh">
+        <Icon icon="ion:reload" width="18" height="18"/>
+      </button>
     </div>
     <el-scrollbar class="perm-scrollbar">
       <div class="loading" :class="tableLoading ? 'loading-show' : 'loading-hide'"
@@ -73,7 +77,7 @@
                   :placeholder="$t('description')" autocomplete="off" @keyup.enter="roleFormClick"/>
         <el-input-tag class="dialog-input" tag-type="warning" v-model="form.banEmail"
                       @add-tag="banEmailAddTag" type="text" :placeholder="$t('emailInterception')" autocomplete="off"/>
-        <el-select
+        <el-select v-lens
             class="dialog-input"
             v-model="form.availDomain"
             multiple
@@ -119,7 +123,7 @@
                 <el-input-number v-if="form.sendType === 'day' || form.sendType === 'count'" v-model="form.sendCount" controls-position="right" :min="0" :max="99999" size="small"
                                  :placeholder="$t('total')">
                 </el-input-number>
-                  <el-select v-model="form.sendType" placeholder="Select" size="small"
+                  <el-select v-lens v-model="form.sendType" placeholder="Select" size="small"
                              :style="`width: ${ locale === 'zh' ? 65 : 85 }px;margin-left: 5px;`">
                     <el-option :label="$t('total')" value="count"/>
                     <el-option :label="$t('daily')" value="day"/>
@@ -417,6 +421,9 @@ window.onresize = () => {
 <style scoped lang="scss">
 
 .perm-box {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   height: 100%;
   overflow: hidden;
   width: 100%;
@@ -443,7 +450,7 @@ window.onresize = () => {
   padding: 9px 15px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
   box-shadow: var(--header-actions-border);
   font-size: 18px;
 

@@ -213,9 +213,34 @@ function destroyEditor() {
   border-radius: 0;
 }
 
-:deep(.tox-toolbar__group) {
-  padding-left: 0 !important;
-  margin: 0 !important;
+/* Style TinyMCE chrome only. The message lives in a separate iframe. */
+.editor-box :deep(.tox) {
+  .tox-editor-header, .tox-toolbar-overlord, .tox-toolbar__primary, .tox-toolbar {
+    background: transparent;
+    box-shadow: none;
+  }
+  .tox-editor-header {
+    background: var(--toolbar-tint);
+    border-bottom: 1px solid var(--glass-rim);
+  }
+  .tox-toolbar__group {
+    background: var(--control-glass);
+    box-shadow: var(--control-edge);
+    border-radius: 18px;
+    margin: 3px;
+    padding-inline: 4px;
+  }
+  .tox-tbtn, .tox-split-button {
+    border-radius: 14px;
+    color: var(--control-ink);
+    background: transparent;
+    svg { fill: currentColor; }
+  }
+  .tox-tbtn:hover, .tox-split-button:hover { background: var(--aside-hover); }
+  .tox-tbtn.tox-tbtn--enabled {
+    background: var(--control-blue);
+    color: white;
+  }
 }
 
 :deep(.tox-tbtn) {
