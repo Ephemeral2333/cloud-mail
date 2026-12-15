@@ -87,7 +87,10 @@ function selectTheme(dark, event) {
   overflow: hidden;
   border: 1px solid #dfe1e5;
   border-radius: 11px;
-  background: linear-gradient(#e3f4ff70, #fafcff55), url("../../alpine-lake.jpg") center / cover;
+  background-image: var(--wall-light), var(--wall-landscape);
+  background-blend-mode: normal, color, normal;
+  background-size: cover;
+  background-position: center;
 
   i {
     display: block;
@@ -102,11 +105,11 @@ function selectTheme(dark, event) {
     gap: 8px;
     width: 28%;
     padding: 12px 6px;
-    background: #eaf6ff99;
+    background: #ffffff80;
     backdrop-filter: blur(5px);
 
     i:first-child {
-      background: #0964df;
+      background: #fff;
     }
   }
 
@@ -118,7 +121,7 @@ function selectTheme(dark, event) {
     padding: 12px;
     margin: 6px;
     border-radius: 6px;
-    background: #f9fcffba;
+    background: #fffffff0;
 
     i:first-child {
       width: 55%;
@@ -126,8 +129,8 @@ function selectTheme(dark, event) {
   }
 
   &.preview-dark {
-    background: linear-gradient(#101e3688, #101e36aa), url("../../alpine-lake.jpg") center / cover;
-    .preview-main { background: #112440c7; }
+    background-image: var(--wall-dark), var(--wall-landscape);
+    .preview-main { background: #1c1c1eeb; }
     border-color: #45474b;
 
     i {
@@ -135,10 +138,10 @@ function selectTheme(dark, event) {
     }
 
     .preview-sidebar {
-      background: #101e36aa;
+      background: #1c1c1e99;
 
       i:first-child {
-        background: #8aafff;
+        background: #ffffff55;
       }
     }
   }

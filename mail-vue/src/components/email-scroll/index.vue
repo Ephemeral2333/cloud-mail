@@ -1283,7 +1283,7 @@ function renderHighlight(value) {
   &[data-checked="true"]:hover,
   &.right-checked[data-checked="true"],
   &.right-checked[data-checked="true"]:hover {
-    background-color: var(--email-hover-background);
+    background-color: var(--choose-account-background);
   }
 }
 

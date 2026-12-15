@@ -5,11 +5,10 @@
         <img class="logo" :src="logoUrl" alt="" />
         <div>{{settingStore.settings.title}}</div>
       </div>
-      <LiquidGlass v-if="hasPerm('email:send')" as="button" type="button" class="compose-bar"
-                   preset="tinted" :options="composeGlass" @click="openCompose">
+      <button v-if="hasPerm('email:send')" v-lens.press type="button" class="compose-bar" @click="openCompose">
         <Icon icon="hugeicons:quill-write-01" width="22" height="22" />
         <span>{{ $t('compose') }}</span>
-      </LiquidGlass>
+      </button>
       <el-menu :collapse="false" text-color="var(--aside-text)" active-text-color="var(--aside-text)" style="margin-top: 6px">
         <el-menu-item @click="router.push({name: 'email'})" index="email"
                       :class="route.meta.name === 'email' ? 'choose-item' : ''">
@@ -77,9 +76,7 @@
 <script setup>
 import {hasPerm} from "@/perm/perm.js"
 import router from "@/router/index.js";
-import { glassBackend } from "@/utils/glass.js"
 import logoUrl from "@/mail-mark.svg"
-import { LiquidGlass } from "@surdeddd/liquidglass/vue"
 import { useRoute } from "vue-router";
 import {Icon} from "@iconify/vue";
 import {useSettingStore} from "@/store/setting.js";
@@ -88,10 +85,6 @@ import {useUiStore} from "@/store/ui.js";
 const settingStore = useSettingStore();
 const uiStore = useUiStore();
 const route = useRoute();
-const composeGlass = {
-  backend: glassBackend, tint: '#0765ed', tintOpacity: 0.94, radius: 24,
-  saturation: 1.2, specular: 0.52, shadow: 0.15, physics: { press: true, hover: false }
-}
 
 function openCompose() {
   uiStore.writerRef.open()
@@ -117,7 +110,7 @@ function openCompose() {
 }
 .logo {
   width: 38px;
-  filter: drop-shadow(0 3px 5px #055db72b);
+  filter: drop-shadow(0 3px 5px #00000018);
 }
 .compose-bar {
   display: flex;
@@ -127,15 +120,10 @@ function openCompose() {
   width: calc(100% - 32px);
   height: 48px;
   margin: 0 16px 22px;
-  border: 1px solid #ffffff73;
-  border-radius: 24px;
-  background: #0765ed;
-  color: white;
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
 }
-.compose-bar:hover { filter: brightness(1.07); }
 .manage-title {
   margin: 22px 22px 8px;
   color: var(--aside-text);
@@ -157,7 +145,7 @@ function openCompose() {
   color: var(--nav-active);
   font-weight: 600;
   background: var(--aside-menu-active-background);
-  box-shadow: var(--glass-edge), 0 3px 12px #124a8810;
+  box-shadow: var(--glass-edge), 0 3px 12px #0000000b;
 }
 .menu-name { user-select: none; }
 </style>

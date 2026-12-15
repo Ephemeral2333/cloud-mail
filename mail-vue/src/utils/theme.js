@@ -7,7 +7,7 @@ export function changeDark(nextIsDark, origin) {
   const root = document.documentElement
   const applyTheme = () => {
     root.classList.toggle('dark', nextIsDark)
-    document.getElementById('theme-color-meta')?.setAttribute('content', nextIsDark ? '#101e36' : '#cde6ff')
+    document.getElementById('theme-color-meta')?.setAttribute('content', nextIsDark ? '#1c1c1e' : '#ece9e4')
     uiStore.dark = nextIsDark
   }
 

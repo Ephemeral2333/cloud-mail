@@ -1,93 +1,84 @@
 /* Shared mail surfaces. Row heights remain owned by the virtual list. */
 html:root {
-    --el-color-primary: #0964df;
-    --el-color-primary-dark-2: #2854b3;
-    --el-color-primary-light-3: #7195e1;
-    --el-color-primary-light-5: #9bb5ea;
-    --el-color-primary-light-7: #c2d2f2;
-    --el-color-primary-light-8: #dce6fa;
-    --el-color-primary-light-9: #eef3fd;
-    --el-text-color-primary: #102846;
-    --el-text-color-regular: #29415e;
-    --el-text-color-secondary: #546982;
-    --el-border-color: #dce3ed;
-    --el-border-color-light: #e5eaf2;
-    --el-border-color-lighter: #edf0f5;
-    --el-fill-color-light: #f1f4f9;
-    --el-bg-color: #ffffff;
-    --aside-text: #203a58;
-    --aside-menu-active-background: rgb(255 255 255 / 71%);
-    --aside-hover: #e9eef7;
-    --extra-light-fill: #f6f8fc;
-    --settings-page-background: #f6f8fc;
-    --base-fill: #eaf0f8;
-    --regular-text-color: #465973;
-    --secondary-text-color: #53667d;
-    --email-scroll-content-color: #536a84;
-    --email-hover-background: #edf3fd;
-    --email-right-click-background: #e0eafb;
-    --choose-account-background: #e7effd;
-    --light-border-color: #e5eaf2;
-    --form-desc-color: #69788c;
-    --login-switch-color: #0756c8;
+    --el-color-primary: #0066d6;
+    --el-color-primary-dark-2: #0053b0;
+    --el-color-primary-light-3: #4c94e2;
+    --el-color-primary-light-5: #80b3eb;
+    --el-color-primary-light-7: #b3d1f3;
+    --el-color-primary-light-8: #cce0f7;
+    --el-color-primary-light-9: #e6f0fb;
+    --el-text-color-primary: #1d1d1f;
+    --el-text-color-regular: #38383a;
+    --el-text-color-secondary: #636366;
+    --el-border-color: #d8d8dc;
+    --el-border-color-light: #e5e5e8;
+    --el-border-color-lighter: #ededf0;
+    --el-fill-color-light: #f5f5f7;
+    --el-bg-color: #fff;
+    --aside-text: #29292b;
+    --aside-menu-active-background: rgb(255 255 255 / 65%);
+    --aside-hover: rgb(255 255 255 / 36%);
+    --regular-text-color: var(--el-text-color-regular);
+    --secondary-text-color: var(--el-text-color-secondary);
+    --email-scroll-content-color: var(--secondary-text-color);
+    --email-hover-background: rgb(60 60 67 / 5%);
+    --email-right-click-background: rgb(60 60 67 / 9%);
+    --choose-account-background: rgb(0 115 233 / 7%);
+    --light-border-color: rgb(60 60 67 / 12%);
+    --form-desc-color: var(--secondary-text-color);
+    --login-switch-color: var(--el-text-color-primary);
     --display-font: "Segoe UI Variable Display", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --nav-active: #0756c8;
-    --glass-line: rgb(255 255 255 / 72%);
-    --glass-edge: inset 0 1px 1px var(--glass-line), inset 0 0 0 1px rgb(255 255 255 / 30%);
-    --rail-glass: rgb(236 246 255 / 58%);
+    --nav-active: var(--el-text-color-primary);
+    --glass-line: rgb(255 255 255 / 80%);
+    --glass-edge: inset 0 1px 1px var(--glass-line), inset 0 0 0 1px rgb(255 255 255 / 38%);
+    --rail-glass: rgb(255 255 255 / 57%);
     --field-glass: rgb(255 255 255 / 64%);
-    --mail-paper: rgb(249 252 255 / 86%);
-    --wall-tint: linear-gradient(180deg, #e3f4ff55, transparent 46%);
-    --header-actions-border: inset 0 -1px 0 rgb(50 90 144 / 10%);
+    --mail-paper: rgb(255 255 255 / 94%);
+    --wall-light: linear-gradient(170deg, #fff5e790, #ffdfc630 47%, #e7e6ee0a);
+    --wall-dark: linear-gradient(180deg, #131316b8, #16151966 58%, #13131688);
+    --wall-tint: var(--wall-light);
+    --wall-landscape: linear-gradient(160deg, #ffe5cf95, #ffdfc6b8 40%, #ccbeb295), url("./alpine-lake.jpg");
+    --header-actions-border: inset 0 -1px 0 var(--light-border-color);
     --rail-width: 244px;
     --bar-height: 76px;
     --gutter: 18px;
+    --mail-unread: rgb(255 255 255 / 40%);
+    --mail-shadow: 0 10px 32px rgb(36 30 22 / 10%);
     --el-border-radius-base: 10px;
-    --mail-unread: rgb(206 230 255 / 47%);
-    --mail-shadow: 0 12px 36px rgb(14 54 99 / 13%);
 }
 
 html.dark {
-    --el-color-primary: #8aafff;
-    --el-color-primary-dark-2: #aac5ff;
-    --el-color-primary-light-3: #7193d9;
-    --el-color-primary-light-5: #556e9e;
-    --el-color-primary-light-7: #364867;
-    --el-color-primary-light-8: #293a56;
-    --el-color-primary-light-9: #202e44;
-    --el-text-color-primary: #e1e8f4;
-    --el-text-color-regular: #b8c4d6;
-    --el-text-color-secondary: #9aa9bf;
-    --el-bg-color: #182231;
-    --el-bg-color-overlay: #1d293b;
-    --el-fill-color-light: #222f42;
-    --el-border-color: #334156 !important;
-    --el-border-color-light: #2b394d;
-    --el-border-color-lighter: #263448;
-    --aside-text: #b8c4d6;
-    --aside-menu-active-background: rgb(106 163 249 / 25%);
-    --aside-hover: #202e43;
-    --extra-light-fill: #141e2c;
-    --base-fill: #263448;
-    --regular-text-color: #b8c4d6;
-    --secondary-text-color: #9aa9bf;
-    --email-scroll-content-color: #9aa9bf;
-    --email-hover-background: #233550;
-    --email-right-click-background: #2a4164;
-    --choose-account-background: #263b60;
-    --light-border-color: #2b394d;
-    --form-desc-color: #9aa9bf;
-    --login-switch-color: #8aafff;
-    --nav-active: #e3f4ff;
-    --glass-line: rgb(192 220 255 / 24%);
-    --glass-edge: inset 0 1px 1px var(--glass-line), inset 0 0 0 1px rgb(204 222 255 / 9%);
-    --rail-glass: rgb(13 30 54 / 68%);
-    --field-glass: rgb(16 34 60 / 65%);
-    --mail-paper: rgb(16 30 51 / 88%);
-    --wall-tint: linear-gradient(180deg, #051637b8, #03183688 50%, #021735aa);
-    --header-actions-border: inset 0 -1px 0 rgb(185 214 255 / 10%);
-    --mail-unread: rgb(71 123 191 / 18%);
-    --mail-shadow: 0 12px 36px rgb(1 10 24 / 20%);
+    --el-color-primary: #64aeff;
+    --el-color-primary-dark-2: #96c9ff;
+    --el-color-primary-light-3: #528dcc;
+    --el-color-primary-light-5: #40668f;
+    --el-color-primary-light-7: #324864;
+    --el-color-primary-light-8: #293b50;
+    --el-color-primary-light-9: #212d3d;
+    --el-text-color-primary: #f5f5f7;
+    --el-text-color-regular: #dedee1;
+    --el-text-color-secondary: #b4b4ba;
+    --el-bg-color: #1c1c1e;
+    --el-bg-color-overlay: #2c2c2e;
+    --el-fill-color-light: #2c2c2e;
+    --el-border-color: #48484a !important;
+    --el-border-color-light: #3a3a3c;
+    --el-border-color-lighter: #323234;
+    --aside-text: #f0f0f2;
+    --aside-menu-active-background: rgb(255 255 255 / 17%);
+    --aside-hover: rgb(255 255 255 / 9%);
+    --email-hover-background: rgb(255 255 255 / 7%);
+    --email-right-click-background: rgb(255 255 255 / 12%);
+    --choose-account-background: rgb(10 132 255 / 16%);
+    --light-border-color: rgb(255 255 255 / 12%);
+    --glass-line: rgb(255 255 255 / 24%);
+    --glass-edge: inset 0 1px 1px var(--glass-line), inset 0 0 0 1px rgb(255 255 255 / 10%);
+    --rail-glass: rgb(28 28 30 / 60%);
+    --field-glass: rgb(44 44 46 / 64%);
+    --mail-paper: rgb(28 28 30 / 93%);
+    --wall-tint: var(--wall-dark);
+    --mail-unread: rgb(255 255 255 / 3%);
+    --mail-shadow: 0 12px 36px rgb(0 0 0 / 20%);
 }
 
 body {
@@ -100,7 +91,11 @@ body {
 }
 
 .layout, #login-box {
-    background: var(--wall-tint), url("./alpine-lake.jpg") center / cover no-repeat #cde6ff;
+    background-color: var(--el-bg-color);
+    background-image: var(--wall-tint), var(--wall-landscape);
+    background-position: center;
+    background-size: cover;
+    background-blend-mode: normal, color, normal;
 }
 .layout .main-container, .layout .el-main {
     min-width: 0;
@@ -113,14 +108,14 @@ body {
     inset: 0 var(--gutter) var(--gutter);
     pointer-events: none;
     border-radius: inherit;
-    backdrop-filter: blur(24px) saturate(125%);
+    backdrop-filter: blur(24px);
 }
 .layout .aside, .layout .main-view {
     box-shadow: var(--glass-edge), var(--mail-shadow);
     border-radius: 24px;
 }
 .layout .aside {
-    backdrop-filter: blur(24px) saturate(125%);
+    backdrop-filter: blur(24px);
     background: var(--rail-glass);
     height: calc(100% - 2 * var(--gutter));
     margin: var(--gutter) 0 var(--gutter) var(--gutter);
@@ -151,7 +146,7 @@ body {
 }
 .layout .toolbar .avatar { padding: 4px; gap: 2px; }
 .layout .header .toolbar .avatar .avatar-text {
-    background: linear-gradient(145deg, #49acff, #1653dc);
+    background: linear-gradient(145deg, #9b9b9f, #56565b);
     border: none;
     color: white;
     font-weight: 600;
@@ -172,8 +167,7 @@ body {
     font-variant-numeric: tabular-nums;
 }
 .layout .email-row.is-unread { background: var(--mail-unread); }
-.layout .email-row.is-unread:hover { background: var(--email-hover-background); }
-.layout .email-row[data-checked=true] { background: var(--choose-account-background); }
+.layout .email-row.is-unread:not([data-checked=true]):hover { background: var(--email-hover-background); }
 .layout .email-row .pc-star { color: var(--secondary-text-color); }
 .layout .email-container .email-count { color: var(--secondary-text-color); font-size: 13px; }
 .layout .email-container .scroll .noLoading { font-size: 12px; padding-top: 20px; }

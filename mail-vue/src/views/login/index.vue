@@ -288,12 +288,12 @@ const loginGlass = computed(() => ({
   backend: glassBackend,
   radius: 32,
   blur: 18,
-  tint: uiStore.dark ? '#0a1a34' : '#f7fbff',
+  tint: uiStore.dark ? '#1c1c1e' : '#ffffff',
   tintOpacity: settingStore.settings.background
     ? Number(settingStore.settings.loginOpacity ?? 1)
     : (uiStore.dark ? 0.74 : 0.59),
   refraction: 0.72,
-  saturation: 1.24,
+  saturation: 1,
   specular: 0.5,
   shadow: 0.28,
   physics: false,
@@ -697,7 +697,7 @@ function submitRegister() {
   .mail-mark {
     width: 68px;
     margin: 0 auto 16px;
-    filter: drop-shadow(0 6px 10px #055db733);
+    filter: drop-shadow(0 6px 10px #0000001a);
   }
 
   .form-title {
@@ -794,7 +794,7 @@ function submitRegister() {
   align-items: center;
   border-radius: 50%;
   background: var(--el-bg-color);
-  color: var(--el-color-primary);
+  color: var(--el-text-color-primary);
   bottom: 10px;
   right: 10px;
   z-index: 1000;

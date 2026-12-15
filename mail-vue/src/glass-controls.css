@@ -1,36 +1,34 @@
 /* Element Plus teleports menus to body, outside the mail layout. */
 :root {
-    --glass-rim: rgb(58 107 158 / 26%);
+    --glass-rim: rgb(30 30 34 / 13%);
     --glass-flare: rgb(255 255 255 / 96%);
-    --glass-shade: rgb(31 89 160 / 16%);
-    --control-glass: linear-gradient(160deg, #ffffffed, #f3f9ff91 49%, #d5eaff99 88%, #f4fcffcf);
-    --field-wash: linear-gradient(173deg, #deedfb88, #ffffffc2 85%);
-    --toolbar-tint: linear-gradient(110deg, #dcf1ff75, #ffffff50);
-    --glass-overlay: linear-gradient(145deg, #fbfdffdc, #e6f2ffcb);
-    --control-ink: #183e67;
-    --control-edge: inset 0 1px 1px var(--glass-flare), inset 0 -1px 2px var(--glass-shade),
-        inset 1px 0 1px var(--glass-flare), 0 2px 5px #0a3e7d12;
-    --overlay-blur: blur(26px) saturate(155%);
-    --overlay-shadow: var(--glass-edge), 0 0 0 1px var(--glass-rim), 0 16px 46px #071c432b;
-    --control-blue: linear-gradient(176deg, #429effed 0%, #0663e4f7 34%, #0553cdec 72%, #267cfad9);
-    --blue-edge: inset 0 1px 1px #ffffffad, inset 0 -2px 3px #00299c40,
-        inset 0 0 0 1px #ffffff35, 0 3px 8px #065ed028;
+    --glass-shade: rgb(28 28 30 / 8%);
+    --control-glass: linear-gradient(165deg, #ffffffb8, #ffffff50 58%, #ffffff80);
+    --field-wash: linear-gradient(175deg, #eaeaec66, #ffffffa6 85%);
+    --toolbar-tint: rgb(248 248 249 / 42%);
+    --glass-overlay: linear-gradient(145deg, #ffffffeb, #f7f7f8d6);
+    --control-ink: var(--el-text-color-primary);
+    --control-edge: inset 0 1px 1px var(--glass-flare), inset 0 -1px 1px var(--glass-shade),
+        0 1px 3px rgb(0 0 0 / 7%);
+    --overlay-blur: blur(26px);
+    --overlay-shadow: var(--glass-edge), 0 0 0 1px var(--glass-rim), 0 16px 46px #00000024;
+    --control-blue: #007aff;
+    --action-fill: #006adb;
     --glass-focus: 0 0 0 1px var(--el-color-primary), 0 0 0 4px color-mix(in srgb, var(--el-color-primary) 18%, transparent);
 }
 html.dark {
-    --glass-rim: rgb(175 210 255 / 30%);
-    --glass-flare: rgb(229 244 255 / 28%);
-    --glass-shade: rgb(2 13 34 / 44%);
-    --control-glass: linear-gradient(160deg, #608cc166, #32547d8c 46%, #1c365699 82%, #4a80b670);
-    --field-wash: linear-gradient(165deg, #091d39b8, #304e7580);
-    --toolbar-tint: linear-gradient(110deg, #47648855, #10234255);
-    --glass-overlay: linear-gradient(150deg, #253e5dd9, #0c1d34dc);
-    --control-ink: #e1eeff;
-    --control-blue: linear-gradient(175deg, #61baffe6, #1f7af2eb 34%, #075bced9 72%, #3186efe6);
+    --glass-rim: rgb(255 255 255 / 16%);
+    --glass-flare: rgb(255 255 255 / 23%);
+    --glass-shade: rgb(0 0 0 / 28%);
+    --control-glass: linear-gradient(160deg, #ffffff30, #ffffff14 58%, #ffffff22);
+    --field-wash: linear-gradient(175deg, #0000003d, #ffffff0d);
+    --toolbar-tint: rgb(255 255 255 / 4%);
+    --glass-overlay: linear-gradient(145deg, #333335ed, #222224db);
+    --control-blue: #0a84ff;
 }
 
 /* LiquidGlassJS supplies the lens. Keep the same finish on CSS-only controls. */
-body :is(.glass-icon, .theme-toggle, .header-btn > button, .toolbar .avatar, .search-placeholder,
+body :is(.glass-icon, .compose-bar, .theme-toggle, .header-btn > button, .toolbar .avatar, .search-placeholder,
     .read-all, .close-compose, .address-toggle, button.edit-name, .el-button:not(.is-text, .is-link),
     .el-radio-button .el-radio-button__inner) {
     --finish: var(--control-glass);
@@ -50,14 +48,14 @@ body [data-liquid-glass]:is(button, .avatar) {
     background: var(--finish) !important;
     box-shadow: var(--edge) !important;
 }
-body :is(.el-button.el-button--primary:not(.is-text, .is-link), .el-radio-button.is-active .el-radio-button__inner, .compose-bar) {
-    --finish: var(--control-blue);
-    --edge: var(--blue-edge);
-    --rim: #0a66cf99;
+body :is(.el-button.el-button--primary:not(.is-text, .is-link), .el-radio-button.is-active .el-radio-button__inner) {
+    --finish: var(--action-fill);
+    --edge: inset 0 1px 1px #ffffff4d, 0 1px 3px #00000014;
+    --rim: transparent;
     --ink: white;
 }
 body .el-button.el-button--danger {
-    --finish: linear-gradient(170deg, #ff8b8b, #d33648 45%, #b62438);
+    --finish: #c53140;
     --rim: #b0273c80;
     --ink: white;
 }
@@ -91,11 +89,11 @@ body .el-radio-button.is-disabled .el-radio-button__inner {
     cursor: not-allowed;
 }
 @media (hover: hover) {
-    body :is(.el-button, .glass-icon, .theme-toggle, .header-btn > button, .toolbar .avatar,
+    body :is(.el-button, .glass-icon, .compose-bar, .theme-toggle, .header-btn > button, .toolbar .avatar,
         .search-placeholder, .read-all, .close-compose, .address-toggle, button.edit-name,
         .el-radio-button:not(.is-disabled) .el-radio-button__inner):hover:not(:disabled, .is-loading, .is-disabled) {
-        filter: saturate(1.24) brightness(1.05);
-        border-color: var(--el-color-primary-light-3);
+        filter: brightness(1.04);
+        border-color: color-mix(in srgb, var(--ink) 24%, transparent);
     }
 }
 body :is(.el-button, .glass-icon, .close-compose, .address-toggle, button.edit-name,
@@ -113,7 +111,7 @@ body :is(.el-input .el-input__wrapper, .el-select .el-select__wrapper, .el-texta
     .el-input-tag, .el-date-editor.el-range-editor, .el-input-group__append, .el-input-group__prepend) {
     background: var(--field-wash);
     border-radius: 14px;
-    box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 2px 4px #0b45860c,
+    box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 2px 4px #0000000c,
         inset 0 -2px 2px var(--glass-flare), 0 1px 1px #ffffff24;
     transition: box-shadow .16s ease;
 }
@@ -136,7 +134,7 @@ body .el-input-number:not(.is-controls-right) .el-input-number__decrease { borde
 body .el-input-number:not(.is-controls-right) .el-input-number__increase { border-radius: 0 13px 13px 0; }
 body :is(.el-input:not(.is-disabled) .el-input__wrapper, .el-select__wrapper:not(.is-disabled),
     .el-input-tag:not(.is-disabled), .el-range-editor:not(.is-disabled)):hover {
-    box-shadow: var(--control-edge), inset 0 0 0 1px var(--el-color-primary-light-3);
+    box-shadow: var(--control-edge), inset 0 0 0 1px color-mix(in srgb, var(--control-ink) 26%, transparent);
 }
 body :is(.el-input .el-input__wrapper.is-focus, .el-select .el-select__wrapper.is-focused,
     .el-input-tag.is-focused, .el-textarea .el-textarea__inner:focus, .el-range-editor.is-active,
@@ -167,25 +165,25 @@ body .theme-caption input {
 }
 body .theme-caption input:checked {
     background: radial-gradient(circle, white 25%, transparent 30%), var(--control-blue);
-    border-color: #1974ee;
+    border-color: var(--control-blue);
 }
 body :is(.el-checkbox__input.is-checked, .el-checkbox__input.is-indeterminate) .el-checkbox__inner,
 body .el-radio__input.is-checked .el-radio__inner,
 body .el-switch.is-checked .el-switch__core {
     background: var(--control-blue);
-    border-color: #1676e8;
-    box-shadow: inset 0 1px 2px #ffffff85, 0 2px 5px #0670e336;
+    border-color: var(--control-blue);
+    box-shadow: inset 0 1px 1px #ffffff38;
 }
 body .el-checkbox__input.is-checked .el-checkbox__inner::after { border-color: white; }
 body .el-checkbox__input.is-indeterminate .el-checkbox__inner::before,
 body .el-radio__input.is-checked .el-radio__inner::after { background: white; }
 body .el-switch .el-switch__core {
-    background: linear-gradient(#7d94b356, #a6bad450);
+    background: rgb(120 120 128 / 28%);
     box-shadow: inset 0 1px 4px var(--glass-shade), inset 0 -1px 1px var(--glass-flare);
 }
 body .el-switch .el-switch__action {
-    background: linear-gradient(150deg, #fff 35%, #d1e5ff);
-    box-shadow: inset 0 0 0 1px #ffffffb3, 0 1px 4px #173e7959;
+    background: linear-gradient(150deg, #fff 35%, #eaeaed);
+    box-shadow: inset 0 0 0 1px #ffffffb3, 0 1px 4px #00000040;
 }
 body :is(.el-checkbox, .el-radio).is-disabled { opacity: .55; }
 body :is(.el-switch, .el-checkbox, .el-radio):has(input:focus-visible) :is(.el-switch__core, .el-checkbox__inner, .el-radio__inner) {
@@ -244,14 +242,13 @@ body .el-pagination :is(button, .el-pager li) {
     background: var(--control-glass);
     box-shadow: var(--control-edge);
 }
-body .el-pagination .el-pager li.is-active { background: var(--control-blue); color: white; }
+body .el-pagination .el-pager li.is-active { background: var(--action-fill); color: white; }
 @media (prefers-reduced-motion: reduce) {
     body button:active, body .el-radio-button .el-radio-button__inner:active { scale: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
     html:root {
         --control-glass: var(--el-fill-color-light);
-        --control-blue: #0964df;
         --field-wash: var(--el-bg-color);
         --glass-overlay: var(--el-bg-color-overlay);
         --overlay-blur: none;

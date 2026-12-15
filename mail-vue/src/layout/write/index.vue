@@ -807,7 +807,7 @@ function close() {
 .send {
   position: fixed;
   z-index: 120;
-  background: rgb(9 25 51 / 26%);
+  background: rgb(28 28 30 / 23%);
   &::before {
     content: '';
     position: absolute;
@@ -826,7 +826,7 @@ function close() {
   .write-box {
     background: var(--mail-paper);
     width: min(1060px, calc(100% - 80px));
-    box-shadow: var(--glass-edge), 0 26px 80px #071e4a40;
+    box-shadow: var(--glass-edge), 0 26px 80px #00000038;
     border: 1px solid var(--glass-line);
     transition: var(--el-transition-duration);
     padding: 15px;
@@ -871,7 +871,7 @@ function close() {
         grid-template-columns: auto auto minmax(0, auto) minmax(0, 1fr);
       }
 
-      .title-text { color: var(--el-color-primary); }
+      .title-text { color: var(--el-text-color-primary); }
 
       .sender {
         margin-left: 8px;

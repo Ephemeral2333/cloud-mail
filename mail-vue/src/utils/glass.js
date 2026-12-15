@@ -9,7 +9,7 @@ export const lens = {
     attach(el, {
       backend: glassBackend,
       blur: 7,
-      saturation: 1.3,
+      saturation: 1,
       tintOpacity: 0.04,
       specular: 0.68,
       refraction: 0.7,
