@@ -29,6 +29,8 @@ const zh = {
     save: '保存',
     profile: '账户与密码',
     themeStyle: '主题样式',
+    close: '关闭',
+    sidebar: '侧边栏',
     lightTheme: '浅色',
     darkTheme: '深色',
     viewNotice: '查看',

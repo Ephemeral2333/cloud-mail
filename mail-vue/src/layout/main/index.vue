@@ -74,17 +74,16 @@ function showNotice(data) {
 </script>
 <style lang="scss" scoped>
 .main-box {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  height: calc(100% - 60px);
+  height: calc(100% - var(--bar-height));
   min-width: 0;
   min-height: 0;
-  @media (max-width: 767px) {
-    height: calc(100% - 50px);
-  }
 }
 .main-view {
   min-width: 0;
-  background: var(--el-bg-color);
+  position: relative;
+  background: var(--mail-paper);
 }
 </style>

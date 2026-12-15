@@ -29,6 +29,8 @@ const en = {
     save: 'Save',
     profile: 'Account and password',
     themeStyle: 'Theme',
+    close: 'Close',
+    sidebar: 'Sidebar',
     lightTheme: 'Light',
     darkTheme: 'Dark',
     viewNotice: 'Open',

@@ -1,11 +1,13 @@
 <template>
-  <div id="login-box" :style=" background ? 'background: var(--el-bg-color)' : ''">
+  <div id="login-box" :class="{ 'has-photo': background }">
+    <ThemeToggle />
     <div class="oauth-loading" :class="oauthLoading ? 'loading-show' : 'loading-hide'">
       <loading/>
     </div>
     <div v-if="settingStore.settings.background" class="login-photo" :style="background"></div>
     <div class="form-wrapper">
-        <div class="container" :class="{ 'container-photo': settingStore.settings.background }">
+      <LiquidGlass class="container" :options="loginGlass">
+        <img class="mail-mark" src="@/mail-mark.svg" alt="">
         <span class="form-title">{{ settingStore.settings.title }}</span>
         <span class="form-desc" v-if="show === 'login'">{{ $t('loginTitle') }}</span>
         <span class="form-desc" v-else>{{ $t('regTitle') }}</span>
@@ -28,10 +30,10 @@
                       :value="item"
                   />
                 </el-select>
-                <div style="color: var(--el-text-color-primary)">
+                <button type="button" class="domain-suffix" :title="suffix">
                   <span>{{ suffix }}</span>
                   <Icon class="setting-icon" icon="mingcute:down-small-fill" width="20" height="20"/>
-                </div>
+                </button>
               </div>
             </template>
           </el-input>
@@ -65,10 +67,10 @@
                       :value="item"
                   />
                 </el-select>
-                <div>
+                <button type="button" class="domain-suffix" :title="suffix">
                   <span>{{ suffix }}</span>
                   <Icon class="setting-icon" icon="mingcute:down-small-fill" width="20" height="20"/>
-                </div>
+                </button>
               </div>
             </template>
           </el-input>
@@ -101,12 +103,12 @@
           </el-button>
         </div>
         <template v-if="settingStore.settings.register === 0">
-          <div class="switch" @click="show = 'register'" v-if="show === 'login'">{{ $t('noAccount') }}
-            <span>{{ $t('regSwitch') }}</span></div>
-          <div class="switch" @click="show = 'login'" v-else>{{ $t('hasAccount') }} <span>{{ $t('loginSwitch') }}</span>
-          </div>
+          <button type="button" class="switch" @click="show = 'register'" v-if="show === 'login'">{{ $t('noAccount') }}
+            <span>{{ $t('regSwitch') }}</span></button>
+          <button type="button" class="switch" @click="show = 'login'" v-else>{{ $t('hasAccount') }} <span>{{ $t('loginSwitch') }}</span>
+          </button>
         </template>
-      </div>
+      </LiquidGlass>
     </div>
     <el-dialog class="bind-dialog" v-model="showBindForm"  title="注册邮箱" >
       <div class="bind-container">
@@ -126,10 +128,10 @@
                     :value="item"
                 />
               </el-select>
-              <div>
+              <button type="button" class="domain-suffix" :title="suffix">
                 <span>{{ suffix }}</span>
                 <Icon class="setting-icon" icon="mingcute:down-small-fill" width="20" height="20"/>
-              </div>
+              </button>
             </div>
           </template>
         </el-input>
@@ -149,6 +151,9 @@
 </template>
 
 <script setup>
+import { LiquidGlass } from '@surdeddd/liquidglass/vue'
+import { glassBackend } from '@/utils/glass.js'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import router from "@/router";
 import {useRoute} from "vue-router";
 import {computed, nextTick, reactive, ref} from "vue";
@@ -279,10 +284,20 @@ window.loadBefore = (e) => {
   console.log('loadBefore')
 }
 
-const loginOpacity = computed(() => {
-  const opacity = settingStore.settings.loginOpacity
-  return uiStore.dark ? `rgba(0, 0, 0, ${opacity})` : `rgba(255, 255, 255, ${opacity})`
-})
+const loginGlass = computed(() => ({
+  backend: glassBackend,
+  radius: 32,
+  blur: 18,
+  tint: uiStore.dark ? '#0a1a34' : '#f7fbff',
+  tintOpacity: settingStore.settings.background
+    ? Number(settingStore.settings.loginOpacity ?? 1)
+    : (uiStore.dark ? 0.74 : 0.59),
+  refraction: 0.72,
+  saturation: 1.24,
+  specular: 0.5,
+  shadow: 0.28,
+  physics: false,
+}))
 
 const hideLoginDomain = computed(() => settingStore.settings.loginDomain === 1)
 
@@ -662,76 +677,80 @@ function submitRegister() {
 .form-wrapper {
   position: relative;
   z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: min(400px, calc(100% - 32px));
+  width: min(412px, calc(100% - 32px));
+  margin: auto;
+  padding: 72px 0;
 }
 
 .container {
-  background: #fff;
-  padding: 32px 28px 28px;
+  padding: 36px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  height: auto;
-  border: 1px solid #e6e6ea;
-  border-radius: 16px;
+  border: 1px solid var(--glass-line);
+  border-radius: 32px;
+  background: var(--mail-paper);
 
-  &.container-photo {
-    background: v-bind(loginOpacity);
-  }
-  @media (max-width: 767px) {
-    padding: 24px 18px;
+  @media (max-width: 480px) {
+    padding: 28px 20px;
   }
 
-  .btn {
-    height: 36px;
-    width: 100%;
-    border-radius: 6px;
-  }
-
-  .form-desc {
-    margin-top: 5px;
-    margin-bottom: 18px;
-    color: var(--form-desc-color);
+  .mail-mark {
+    width: 68px;
+    margin: 0 auto 16px;
+    filter: drop-shadow(0 6px 10px #055db733);
   }
 
   .form-title {
+    text-align: center;
+    font: 700 31px/1.2 var(--display-font);
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+  }
+
+  .form-desc {
+    margin: 9px 0 28px;
+    text-align: center;
+    color: var(--aside-text);
+  }
+
+  .btn, .el-input {
+    width: 100%;
+    height: 46px;
+    border-radius: 15px;
+  }
+
+  .btn {
+    font-size: 16px;
     font-weight: 600;
-    font-size: 28px !important;
-    letter-spacing: -0.03em;
+  }
+  .btn.el-button--primary {
+    box-shadow: inset 0 1px 1px #ffffff7a, 0 5px 14px #0964df30;
   }
 
   .switch {
-    margin-top: 20px;
+    margin-top: 22px;
     text-align: center;
+    color: var(--aside-text);
+    cursor: pointer;
 
     span {
       color: var(--login-switch-color);
-      cursor: pointer;
+      font-weight: 600;
     }
-  }
-
-  :deep(.el-input__wrapper) {
-    border-radius: 6px;
-    background: var(--el-bg-color);
-  }
-
-  .email-input :deep(.el-input__wrapper) {
-    border-radius: 6px 0 0 6px;
-    background: var(--el-bg-color);
   }
 
   .el-input {
-    height: 38px;
-    width: 100%;
-    margin-bottom: 18px;
-
-    :deep(.el-input__inner) {
-      height: 36px;
+    margin-bottom: 16px;
+    --el-input-placeholder-color: var(--secondary-text-color);
+    --el-input-bg-color: var(--field-glass);
+    --el-input-border-color: var(--glass-line);
+    --el-input-border-radius: 14px;
+    :deep(.el-input__wrapper) {
+      padding-inline: 15px;
     }
+  }
+  .email-input :deep(.el-input__wrapper) {
+    border-radius: 14px 0 0 14px;
   }
 }
 
@@ -754,9 +773,19 @@ function submitRegister() {
   gap: 15px;
 }
 
-.setting-icon {
-  position: relative;
-  top: 6px;
+.domain-suffix {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--el-text-color-primary);
+  cursor: pointer;
+
+  span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .setting-icon { flex: none; }
 }
 
 .github {
@@ -781,8 +810,11 @@ function submitRegister() {
   padding: 0 !important;
   padding-left: 8px !important;
   padding-right: 4px !important;
-  background: var(--el-bg-color);
-  border-radius: 0 8px 8px 0;
+  background: var(--field-glass);
+  border-radius: 0 14px 14px 0;
+  max-width: 55%;
+  > div { min-width: 0; }
+  box-shadow: inset 0 0 0 1px var(--glass-line);
 }
 
 :deep(.el-button+.el-button) {
@@ -790,6 +822,7 @@ function submitRegister() {
 }
 
 .register-turnstile {
+  overflow-x: auto;
   margin-bottom: 18px;
 }
 
@@ -838,27 +871,20 @@ function submitRegister() {
 
 #login-box {
   position: relative;
-  background: #ececee;
   height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
+  overflow: auto;
+  display: flex;
+  &.has-photo { background: var(--el-bg-color); }
+  .theme-toggle {
+    position: fixed;
+    z-index: 11;
+    top: 20px;
+    right: 20px;
+  }
 }
 
 .login-photo {
-  position: absolute;
+  position: fixed;
   inset: 0;
 }
-
-:global(html.dark) #login-box {
-  background: #111113;
-}
-
-:global(html.dark) .container {
-  background: #1c1c1e;
-  border-color: #2c2c2e;
-}
-
 </style>

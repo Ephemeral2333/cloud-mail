@@ -239,10 +239,20 @@ function submitPwd() {
 }
 
 .box {
-  padding: 40px 40px;
+  max-width: 820px;
+  margin: auto;
+  padding: 28px;
 
   @media (max-width: 767px) {
-    padding: 30px 30px;
+    padding: 12px;
+  }
+
+  > :is(.container, .language, .preference-item, .del-email) {
+    padding: clamp(16px, 3vw, 28px);
+    margin-bottom: 16px;
+    background: var(--field-glass);
+    box-shadow: var(--glass-edge);
+    border-radius: 18px;
   }
 
   .update-pwd {
@@ -260,7 +270,6 @@ function submitPwd() {
     font-size: 14px;
     display: grid;
     gap: 20px;
-    margin-bottom: 40px;
 
     .item {
       position: relative;
@@ -286,7 +295,7 @@ function submitPwd() {
       }
 
       .edit-name {
-        color: #4dabff;
+        color: var(--el-color-primary);
         padding-left: 10px;
         white-space: nowrap;
         cursor: pointer;
@@ -300,7 +309,6 @@ function submitPwd() {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    margin-bottom: 40px;
     align-items: flex-start;
 
   }
@@ -308,7 +316,7 @@ function submitPwd() {
   .setting-row {
     width: 100%;
     display: grid;
-    grid-template-columns: 120px 220px;
+    grid-template-columns: 120px minmax(0, 1fr);
     align-items: center;
     column-gap: 110px;
     font-size: 14px;
@@ -326,8 +334,9 @@ function submitPwd() {
     }
 
     @media (max-width: 767px) {
-      grid-template-columns: 120px minmax(0, 1fr);
-      column-gap: 24px;
+      grid-template-columns: minmax(0, 35%) minmax(0, 1fr);
+      column-gap: 12px;
+      overflow-wrap: anywhere;
     }
   }
 

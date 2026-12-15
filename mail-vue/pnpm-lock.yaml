@@ -11,6 +11,9 @@ importers:
       '@iconify/vue':
         specifier: ^4.3.0
         version: 4.3.0(vue@3.5.20)
+      '@surdeddd/liquidglass':
+        specifier: 0.12.0
+        version: 0.12.0(vue@3.5.20)
       '@vueuse/components':
         specifier: ^14.1.0
         version: 14.1.0(vue@3.5.20)
@@ -1064,6 +1067,20 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@surdeddd/liquidglass@0.12.0':
+    resolution: {integrity: sha512-GMHdq0cnT8XFa2BfBqE2CVnmqF7eGktA3zC1JXqoovsHrvvHdgPViD77vemzxBTWg41zWJZugFiW2bQTT07R+Q==}
+    peerDependencies:
+      react: '>=18 <20'
+      svelte: ^4.0.0 || ^5.0.0
+      vue: ^3.4.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
+
   '@surma/rollup-plugin-off-main-thread@2.2.3':
     resolution: {integrity: sha512-lR8q/9W7hZpMWweNiAKU7NQerBnzQQLvi8qnTDU/fxItPhtZVMbPV3lbCwjhIlNBe9Bbr5V+KHshvWmVSG9cxQ==}
 
@@ -1619,6 +1636,7 @@ packages:
   image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
 
   immutable@5.1.3:
@@ -3505,6 +3523,10 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.50.0':
     optional: true
+
+  '@surdeddd/liquidglass@0.12.0(vue@3.5.20)':
+    optionalDependencies:
+      vue: 3.5.20
 
   '@surma/rollup-plugin-off-main-thread@2.2.3':
     dependencies:

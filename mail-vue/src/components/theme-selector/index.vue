@@ -25,6 +25,7 @@
 </template>
 
 <script setup>
+import {changeDark} from '@/utils/theme.js'
 import {useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useUiStore} from '@/store/ui.js'
@@ -45,36 +46,6 @@ function selectTheme(dark, event) {
   })
 }
 
-function changeDark(nextIsDark, origin) {
-  if (nextIsDark === uiStore.dark) return
-
-  const root = document.documentElement
-  const applyTheme = () => {
-    root.classList.toggle('dark', nextIsDark)
-    const isMobile = !window.matchMedia("(pointer: fine) and (hover: hover)").matches
-    document.getElementById('theme-color-meta')?.setAttribute(
-      'content',
-      nextIsDark ? (isMobile ? '#141414' : '#000000') : (isMobile ? '#191A23' : '#F1F1F1')
-    )
-    uiStore.dark = nextIsDark
-  }
-
-  if (!document.startViewTransition) {
-    applyTheme()
-    return
-  }
-
-  const endRadius = Math.hypot(
-    Math.max(origin.x, window.innerWidth - origin.x),
-    Math.max(origin.y, window.innerHeight - origin.y)
-  )
-  root.setAttribute('data-theme-to', nextIsDark ? 'dark' : 'light')
-  root.style.setProperty('--vt-x', `${origin.x}px`)
-  root.style.setProperty('--vt-y', `${origin.y}px`)
-  root.style.setProperty('--vt-end-radius', `${endRadius + 10}px`)
-  const transition = document.startViewTransition(applyTheme)
-  transition.finished.finally(() => root.removeAttribute('data-theme-to'))
-}
 </script>
 
 <style scoped lang="scss">
@@ -114,7 +85,7 @@ function changeDark(nextIsDark, origin) {
   overflow: hidden;
   border: 1px solid #dfe1e5;
   border-radius: 4px;
-  background: #ffffff;
+  background: linear-gradient(#e3f4ff, #fafcff);
 
   i {
     display: block;
@@ -129,10 +100,10 @@ function changeDark(nextIsDark, origin) {
     gap: 8px;
     width: 28%;
     padding: 12px 6px;
-    background: #f5f5f7;
+    background: #c9e1fa;
 
     i:first-child {
-      background: #1c1c1e;
+      background: #0964df;
     }
   }
 
@@ -149,7 +120,7 @@ function changeDark(nextIsDark, origin) {
   }
 
   &.preview-dark {
-    background: #202124;
+    background: #192c47;
     border-color: #45474b;
 
     i {
@@ -157,10 +128,10 @@ function changeDark(nextIsDark, origin) {
     }
 
     .preview-sidebar {
-      background: #303236;
+      background: #101e36;
 
       i:first-child {
-        background: #f2f2f4;
+        background: #8aafff;
       }
     }
   }

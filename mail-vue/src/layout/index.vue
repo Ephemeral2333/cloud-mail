@@ -2,6 +2,7 @@
   <el-container class="layout">
     <el-aside
         class="aside"
+        :inert="!uiStore.asideShow"
         :class="uiStore.asideShow ? 'aside-show' : 'el-aside-hide'">
       <Aside />
     </el-aside>
@@ -55,28 +56,25 @@ onBeforeUnmount(() => {
   left: 0;
   height: 100%;
   z-index: 100;
-  transform: translateX(-100%);
-  transition: all 100ms ease;
+  transform: translateX(calc(-100% - var(--gutter)));
+  visibility: hidden;
 }
 
 .aside-show {
-  border-right: 1px solid var(--el-border-color-lighter);
   transform: translateX(0);
-  transition: all 100ms ease;
   z-index: 101;
-  @media (max-width: 1025px) {
+  @media (max-width: 1024px) {
     position: fixed;
     top: 0;
     left: 0;
     z-index: 101;
     height: 100%;
-    background: var(--el-bg-color);
   }
 }
 
 .el-aside {
-  width: auto;
-  transition: all 100ms ease;
+  width: var(--rail-width);
+  transition: transform 180ms ease;
 }
 
 .layout {
@@ -90,7 +88,6 @@ onBeforeUnmount(() => {
 
 .main-container {
   min-height: 100%;
-  background: var(--el-bg-color);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -100,12 +97,9 @@ onBeforeUnmount(() => {
 }
 
 .el-header {
-  background: var(--el-bg-color);
-  border-bottom: solid 1px var(--el-border-color);
-  padding: 0 0 0 0;
-  @media (max-width: 767px) {
-    height: 50px;
-  }
+  background: transparent;
+  height: var(--bar-height);
+  padding: 0;
 }
 
 .overlay-show {

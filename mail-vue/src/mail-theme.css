@@ -1,40 +1,50 @@
 /* Shared mail surfaces. Row heights remain owned by the virtual list. */
 html:root {
-    --el-color-primary: #3568d4;
+    --el-color-primary: #0964df;
     --el-color-primary-dark-2: #2854b3;
     --el-color-primary-light-3: #7195e1;
     --el-color-primary-light-5: #9bb5ea;
     --el-color-primary-light-7: #c2d2f2;
     --el-color-primary-light-8: #dce6fa;
     --el-color-primary-light-9: #eef3fd;
-    --el-text-color-primary: #243248;
-    --el-text-color-regular: #48576b;
-    --el-text-color-secondary: #69788c;
+    --el-text-color-primary: #102846;
+    --el-text-color-regular: #29415e;
+    --el-text-color-secondary: #546982;
     --el-border-color: #dce3ed;
     --el-border-color-light: #e5eaf2;
     --el-border-color-lighter: #edf0f5;
     --el-fill-color-light: #f1f4f9;
     --el-bg-color: #ffffff;
-    --el-border-radius-base: 8px;
-    --aside-backgound: #f3f6fb;
-    --aside-text: #48576b;
-    --aside-menu-active-background: #e0eafb;
+    --aside-text: #203a58;
+    --aside-menu-active-background: rgb(255 255 255 / 71%);
     --aside-hover: #e9eef7;
     --extra-light-fill: #f6f8fc;
     --settings-page-background: #f6f8fc;
     --base-fill: #eaf0f8;
-    --regular-text-color: #56667c;
-    --secondary-text-color: #69788c;
-    --email-scroll-content-color: #718096;
+    --regular-text-color: #465973;
+    --secondary-text-color: #53667d;
+    --email-scroll-content-color: #536a84;
     --email-hover-background: #edf3fd;
     --email-right-click-background: #e0eafb;
     --choose-account-background: #e7effd;
     --light-border-color: #e5eaf2;
     --form-desc-color: #69788c;
-    --login-switch-color: #3568d4;
-    --mail-canvas: #f3f6fb;
-    --mail-unread: #f5f8fe;
-    --mail-shadow: 0 4px 24px rgb(36 50 72 / 4%);
+    --login-switch-color: #0756c8;
+    --display-font: "Segoe UI Variable Display", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --nav-active: #0756c8;
+    --glass-line: rgb(255 255 255 / 72%);
+    --glass-edge: inset 0 1px 1px var(--glass-line), inset 0 0 0 1px rgb(255 255 255 / 30%);
+    --rail-glass: rgb(236 246 255 / 58%);
+    --field-glass: rgb(255 255 255 / 64%);
+    --mail-paper: rgb(249 252 255 / 86%);
+    --wall-tint: linear-gradient(180deg, #e3f4ff55, transparent 46%);
+    --header-actions-border: inset 0 -1px 0 rgb(50 90 144 / 10%);
+    --rail-width: 244px;
+    --bar-height: 76px;
+    --gutter: 18px;
+    --el-border-radius-base: 10px;
+    --mail-unread: rgb(206 230 255 / 47%);
+    --mail-shadow: 0 12px 36px rgb(14 54 99 / 13%);
 }
 
 html.dark {
@@ -54,9 +64,8 @@ html.dark {
     --el-border-color: #334156 !important;
     --el-border-color-light: #2b394d;
     --el-border-color-lighter: #263448;
-    --aside-backgound: #131d2b;
     --aside-text: #b8c4d6;
-    --aside-menu-active-background: #263b60;
+    --aside-menu-active-background: rgb(106 163 249 / 25%);
     --aside-hover: #202e43;
     --extra-light-fill: #141e2c;
     --base-fill: #263448;
@@ -69,72 +78,164 @@ html.dark {
     --light-border-color: #2b394d;
     --form-desc-color: #9aa9bf;
     --login-switch-color: #8aafff;
-    --mail-canvas: #131d2b;
-    --mail-unread: #1c2a3e;
-    --mail-shadow: none;
+    --nav-active: #e3f4ff;
+    --glass-line: rgb(192 220 255 / 24%);
+    --glass-edge: inset 0 1px 1px var(--glass-line), inset 0 0 0 1px rgb(204 222 255 / 9%);
+    --rail-glass: rgb(13 30 54 / 68%);
+    --field-glass: rgb(16 34 60 / 65%);
+    --mail-paper: rgb(16 30 51 / 88%);
+    --wall-tint: linear-gradient(180deg, #051637b8, #03183688 50%, #021735aa);
+    --header-actions-border: inset 0 -1px 0 rgb(185 214 255 / 10%);
+    --mail-unread: rgb(71 123 191 / 18%);
+    --mail-shadow: 0 12px 36px rgb(1 10 24 / 20%);
 }
 
-body { -webkit-font-smoothing: antialiased; }
+body {
+    font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
 :is(button, a, input, [tabindex]):focus-visible {
     outline: 2px solid var(--el-color-primary);
     outline-offset: 3px;
 }
-.layout .main-container { min-width: 0; background: var(--mail-canvas); }
-.layout .el-main { min-width: 0; overflow: hidden; }
-.layout .el-header { border-bottom-color: var(--el-border-color-lighter); }
-.layout .header { padding: 0 16px 0 4px; }
-.layout .breadcrumb-item { font-size: 16px; font-weight: 650; letter-spacing: -.02em; }
-.layout .aside-show { border-right: 0; background: var(--aside-backgound); }
-.layout .aside .title { margin: 16px 12px 20px; gap: 12px; }
-.layout .aside .title .logo { width: 32px; height: 32px; }
-.layout .aside .el-menu-item { height: 42px; border-radius: 9px; margin: 4px 14px !important; }
-.layout .aside .choose-item { color: var(--el-color-primary); font-weight: 600; }
-.layout .aside .manage-title { margin-top: 28px; padding: 0 24px 8px; font-weight: 600; }
-.layout .aside .compose-bar {
-    display: flex; align-items: center; justify-content: flex-start; gap: 12px;
-    width: calc(100% - 32px); margin: 0 16px 20px; padding: 0 18px;
-    height: 48px; border-radius: 12px; background: var(--el-color-primary);
-    color: #fff; font-weight: 600; cursor: pointer;
-    box-shadow: 0 4px 10px rgb(53 104 212 / 16%);
-    transition: background .15s;
-}
-.layout .aside .compose-bar:hover { background: var(--el-color-primary-dark-2); }
-html.dark .layout .aside .compose-bar { color: #14223c; }
-.layout .header .avatar-text { background: var(--aside-menu-active-background); border: 0; color: var(--el-color-primary); font-weight: 650; }
 
-/* Search participates in header layout instead of covering the page title. */
-@media (min-width: 768px) {
-    .layout .el-header .header { display: flex; align-items: center; gap: 24px; }
-    .layout .header-btn { flex: 0 0 auto; }
-    .layout .header :is(.email-search, .all-email-search) {
-        position: relative; inset: auto; transform: none; flex: 0 1 540px;
-        width: auto; min-width: 180px; height: 40px;
-    }
-    .layout .header .toolbar { margin-left: auto; }
-    .layout .header .search-placeholder { height: 40px; border-radius: 10px; padding: 0 14px; gap: 12px; }
-    .layout .header .search-placeholder-text { font-size: 14px; }
-    .layout .main-box { padding: 12px 16px 16px; }
-    .layout .main-view { min-width: 0; border: 1px solid var(--el-border-color-lighter); border-radius: 12px; box-shadow: var(--mail-shadow); overflow: auto; }
+.layout, #login-box {
+    background: var(--wall-tint), url("./alpine-lake.jpg") center / cover no-repeat #cde6ff;
 }
-.layout .email-container { overflow: hidden; }
-.layout .email-container .header-actions { border-bottom: 1px solid var(--el-border-color-lighter); box-shadow: none; }
-.layout .email-row .title { min-width: 0; }
-.layout .email-row .email-time,
-.layout .email-row .phone-time { color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+.layout .main-container, .layout .el-main {
+    min-width: 0;
+    overflow: hidden;
+}
+/* A separate blur layer keeps fixed dialogs anchored to the viewport. */
+.layout .main-box::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--gutter) var(--gutter);
+    pointer-events: none;
+    border-radius: inherit;
+    backdrop-filter: blur(24px) saturate(125%);
+}
+.layout .aside, .layout .main-view {
+    box-shadow: var(--glass-edge), var(--mail-shadow);
+    border-radius: 24px;
+}
+.layout .aside {
+    backdrop-filter: blur(24px) saturate(125%);
+    background: var(--rail-glass);
+    height: calc(100% - 2 * var(--gutter));
+    margin: var(--gutter) 0 var(--gutter) var(--gutter);
+}
+.layout .main-box { border-radius: 24px; padding: 0 var(--gutter) var(--gutter); }
+.layout .main-view { min-height: 0; overflow: auto; }
+.layout .main-view:is(.email-container, .settings-page, .box) { overflow: hidden; }
+
+.layout .header {
+    align-items: center;
+    padding: 0 var(--gutter);
+    gap: clamp(14px, 3vw, 46px);
+    z-index: 12;
+}
+.layout .header-btn { flex: 0 1 auto; gap: 12px; }
+.layout .breadcrumb-item {
+    font: 700 23px/1.25 var(--display-font);
+    letter-spacing: -.03em;
+}
+.layout .header .toolbar { margin-left: auto; gap: 12px; }
+.theme-toggle, .layout .toolbar .avatar, .layout .header .header-btn > button,
+.layout .header .search-placeholder {
+    background: var(--field-glass);
+    border-radius: 999px;
+    color: var(--aside-text);
+    box-shadow: var(--glass-edge), 0 3px 10px #0b37630c;
+    backdrop-filter: blur(16px) saturate(130%);
+    transition: background .18s;
+}
+.theme-toggle, .layout .header-btn > button {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    cursor: pointer;
+}
+.theme-toggle:hover, .layout .header .toolbar .avatar:hover,
+.layout .header .header-btn > button:hover, .layout .header .search-placeholder:hover {
+    background: var(--mail-paper);
+}
+.layout .toolbar .avatar { padding: 4px; gap: 2px; }
+.layout .header .toolbar .avatar .avatar-text {
+    background: linear-gradient(145deg, #49acff, #1653dc);
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+}
+.layout .header .toolbar .avatar .setting-icon { margin-right: 2px; width: 18px; }
+.layout .header .search-panel-shell { background: transparent; }
+@media (min-width: 768px) {
+    .layout .header-btn { flex: none; max-width: 42%; }
+    .layout .header :is(.email-search, .all-email-search) {
+        position: relative;
+        inset: auto;
+        transform: none;
+        flex: 0 1 510px;
+        width: auto;
+        min-width: 200px;
+        height: 44px;
+    }
+    .layout .header .search-placeholder { height: 44px; padding: 0 18px; gap: 12px; }
+    .layout .header .search-placeholder-text { font-size: 14px; }
+}
+
+.layout .email-container .header-actions {
+    background: var(--field-glass);
+    box-shadow: var(--header-actions-border);
+}
+.layout .header-actions .read-all { color: var(--nav-active); font-weight: 500; }
+.layout .header-actions .read-all:hover { text-decoration: underline; }
+.layout .email-row .title, .layout .email-row .title > div { min-width: 0; }
+.layout .email-row .email-time, .layout .email-row .phone-time {
+    color: var(--secondary-text-color);
+    font-variant-numeric: tabular-nums;
+}
 .layout .email-row.is-unread { background: var(--mail-unread); }
 .layout .email-row.is-unread:hover { background: var(--email-hover-background); }
-.layout .email-row[data-checked="true"] { background: var(--choose-account-background); }
-.layout .email-row .unread { background: var(--el-color-primary); }
+.layout .email-row[data-checked=true] { background: var(--choose-account-background); }
 .layout .email-row .pc-star { color: var(--secondary-text-color); }
-.layout .email-container .email-count { color: var(--secondary-text-color); font-size: 12px; }
-.el-dialog { border-radius: 14px; }
+.layout .email-container .email-count { color: var(--secondary-text-color); font-size: 13px; }
+.layout .email-container .el-checkbox {
+    --el-checkbox-input-border: 1px solid color-mix(in srgb, var(--secondary-text-color) 52%, transparent);
+    --el-checkbox-bg-color: var(--field-glass);
+    --el-checkbox-border-radius: 5px;
+}
+.layout .email-container .scroll .noLoading { font-size: 12px; padding-top: 20px; }
+.el-dialog, .el-popper.detail-dropdown {
+    --el-dialog-border-radius: 22px;
+    background: var(--mail-paper);
+    border: 1px solid var(--glass-line);
+    backdrop-filter: blur(28px);
+}
 .el-button { font-weight: 500; }
-#login-box .form-wrapper .container { border-radius: 20px; border: 1px solid var(--el-border-color-lighter); box-shadow: var(--mail-shadow); }
-#login-box .form-title { letter-spacing: -.03em; }
+@media (max-width: 1024px) {
+    html:root { --gutter: 12px; --bar-height: 68px; --rail-width: min(280px, calc(100vw - 52px)); }
+    .layout .aside { background: var(--mail-paper); }
+}
 @media (max-width: 767px) {
-    .layout .header { padding-right: 8px; gap: 8px; }
-    .layout .main-view { min-width: 0; }
-    .layout .header .search-panel-shell { position: absolute; top: calc(100% + 8px); left: 50%; }
+    html:root { --bar-height: 60px; --gutter: 8px; }
+    .layout .header { padding: 0 10px; gap: 8px; }
+    .layout .header .toolbar { gap: 6px; }
+    .layout .header-btn { flex: 1; gap: 8px; }
+    .layout .breadcrumb-item { font-size: 18px; }
+    .layout .header .theme-toggle, .layout .header-btn > button { width: 34px; height: 34px; }
+    .layout .toolbar .avatar .setting-icon { display: none; }
+    .layout .toolbar .avatar { padding: 2px; }
+    .layout .main-box, .layout .main-view { border-radius: 18px; }
+    .layout .email-container .header-actions { padding-block: 5px; gap: 10px; }
+    .layout .email-container .header-left { column-gap: 12px; }
+    .layout .header .search-panel-shell { position: absolute; top: calc(100% + 6px); left: 50%; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    html:root { --mail-paper: var(--el-bg-color); --field-glass: var(--el-fill-color-light); --rail-glass: var(--mail-paper); }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }

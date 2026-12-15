@@ -1,11 +1,11 @@
 <template>
   <div ref="searchRef" class="email-search">
-    <div class="search-placeholder" @click="openSearch">
+    <button type="button" class="search-placeholder" :aria-expanded="visible" @click="openSearch">
       <Icon icon="bytesize:search" width="20" height="20"/>
       <span class="search-placeholder-text" :class="{ 'has-search-text': savedSearchSummary }" :title="savedSearchSummary">
         {{ savedSearchSummary || t('searchMail') }}
       </span>
-    </div>
+    </button>
     <el-button
       class="mobile-search-button"
       size="default"
@@ -387,7 +387,7 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
   --el-card-bg-color: var(--el-bg-color-overlay);
   background-color: var(--el-card-bg-color) !important;
-  border-radius: 6px !important;
+  border-radius: 20px !important;
   border: 1px solid var(--el-border-color) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
   overflow: hidden;

@@ -1,7 +1,7 @@
 <template>
   <div class="header">
     <div class="header-btn">
-      <hanburger @click="changeAside"></hanburger>
+      <Hamburger :is-active="uiStore.asideShow" @click="changeAside"></Hamburger>
       <span class="breadcrumb-item">{{ $t(route.meta.title) }}</span>
     </div>
     <div v-perm="'email:send'" class="writer-box">
@@ -36,6 +36,7 @@
       @reset="returnToList('all-email')"
     />
     <div class="toolbar">
+      <ThemeToggle />
       <el-dropdown
         ref="userDropdownRef"
         trigger="click"
@@ -96,8 +97,9 @@
 </template>
 
 <script setup>
+import ThemeToggle from "@/components/ThemeToggle.vue"
 import router from "@/router";
-import hanburger from '@/components/hamburger/index.vue'
+import Hamburger from '@/components/hamburger/index.vue'
 import {logout} from "@/request/login.js";
 import {Icon} from "@iconify/vue";
 import {useUiStore} from "@/store/ui.js";
@@ -406,25 +408,13 @@ onBeforeUnmount(() => {
 .header {
   text-align: right;
   font-size: 12px;
-  display: grid;
+  display: flex;
   height: 100%;
-  gap: 10px;
-  grid-template-columns: auto 1fr;
   position: relative;
 }
 
 @media (max-width: 767px) {
-  .header {
-    display: flex;
-    align-items: center;
-  }
-
-  .header-btn {
-    flex: 1;
-  }
-
   .toolbar {
-    padding-left: 5px;
     flex-shrink: 0;
   }
 }
@@ -466,8 +456,6 @@ onBeforeUnmount(() => {
 }
 
 .breadcrumb-item {
-  font-weight: bold;
-  font-size: 14px;
   color: var(--el-text-color-primary);
   overflow: hidden;
   white-space: nowrap;
@@ -478,10 +466,7 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: end;
   align-items: center;
-  gap: 15px;
-  @media (max-width: 767px) {
-    gap: 10px;
-  }
+
 
   .icon-item {
     align-self: center;

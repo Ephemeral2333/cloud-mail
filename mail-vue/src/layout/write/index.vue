@@ -10,9 +10,9 @@
           <span class="sender-name">{{ form.name }}</span>
           <span class="send-email"><{{ form.sendEmail }}></span>
         </div>
-        <div @click="close" style="cursor: pointer;">
+        <button type="button" class="close-compose" :aria-label="t('close')" @click="close">
           <Icon icon="material-symbols-light:close-rounded" width="22" height="22"/>
-        </div>
+        </button>
       </div>
       <div class="container">
         <div class="address-fields">
@@ -103,7 +103,7 @@
             </template>
           </el-input-tag>
         </div>
-        <el-input v-model="form.subject" :placeholder="t('subject')" size="large"  @focus="hideEmptyCcBcc" style="padding-bottom: 4px" />
+        <el-input v-model="form.subject" :placeholder="t('subject')" size="large"  @focus="hideEmptyCcBcc" />
         <tinyEditor :def-value="defValue" ref="editor" @change="change" @focus="focusChange" />
         <div class="button-item">
           <div class="att-add" @click="chooseFile">
@@ -800,6 +800,15 @@ function close() {
 <style scoped lang="scss">
 .send {
   position: fixed;
+  z-index: 120;
+  background: rgb(9 25 51 / 26%);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(8px);
+    z-index: -1;
+  }
   top: 0;
   left: 0;
   width: 100%;
@@ -809,13 +818,13 @@ function close() {
   justify-content: center;
 
   .write-box {
-    background: var(--el-bg-color);
-    width: min(1367px, calc(100% - 80px));
-    box-shadow: var(--el-box-shadow-light);
-    border: 1px solid var(--el-border-color-light);
+    background: var(--mail-paper);
+    width: min(1060px, calc(100% - 80px));
+    box-shadow: var(--glass-edge), 0 26px 80px #071e4a40;
+    border: 1px solid var(--glass-line);
     transition: var(--el-transition-duration);
     padding: 15px;
-    border-radius: 8px;
+    border-radius: 26px;
     display: grid;
     grid-template-rows: auto 1fr;
     overflow: hidden;
@@ -828,32 +837,50 @@ function close() {
     }
 
     @media (min-width: 1025px) {
-      height: min(800px, calc(100vh - 60px));
+      padding: 22px 26px;
+      height: min(800px, calc(100dvh - 60px));
     }
 
     .title {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      .close-compose {
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        flex: none;
+        width: 32px;
+        height: 32px;
+        background: var(--field-glass);
+        color: var(--el-text-color-primary);
+        border-radius: 50%;
+        &:hover { background: var(--base-fill); }
+      }
       .title-left {
+        min-width: 0;
         align-items: center;
         display: grid;
-        grid-template-columns: auto auto auto 1fr;
+        grid-template-columns: auto auto minmax(0, auto) minmax(0, 1fr);
       }
 
-      .title-text {
-      }
+      .title-text { color: var(--el-color-primary); }
 
       .sender {
         margin-left: 8px;
       }
 
       .sender-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         margin-left: 8px;
         font-weight: bold;
       }
 
       .send-email {
-        color: #999896;
+        color: var(--secondary-text-color);
         margin-left: 5px;
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -870,11 +897,13 @@ function close() {
     .container {
       height: 100%;
       display: grid;
-      grid-template-rows: auto auto 1fr auto;
-      gap: 5px;
+      min-height: 0;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: 8px;
 
       .address-fields {
         display: grid;
+        gap: 4px;
       }
 
       :deep(.el-input-tag) {
@@ -901,9 +930,18 @@ function close() {
       :deep(.el-input-tag:hover),
       :deep(.el-input__wrapper.is-focus),
       :deep(.el-input__wrapper:hover) {
-        box-shadow: none;
-        border-radius: 0;
-        border-bottom: 1px solid var(--el-border-color-lighter);
+        padding-inline: 10px;
+        box-shadow: var(--glass-edge);
+        border-radius: 12px;
+        background: var(--field-glass);
+      }
+
+      :deep(.el-input-tag.is-focused), :deep(.el-input__wrapper.is-focus) {
+        box-shadow: inset 0 0 0 1px var(--el-color-primary);
+      }
+
+      :deep(.tox-tinymce:not(.tox-fullscreen)) {
+        border-radius: 14px;
       }
 
       .address-actions {
@@ -934,6 +972,8 @@ function close() {
 
       .button-item {
         display: grid;
+        align-items: center;
+        padding-top: 4px;
         grid-template-columns: auto auto 1fr auto;
 
         .att-add {

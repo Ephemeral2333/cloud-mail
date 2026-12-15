@@ -1,14 +1,15 @@
 <template>
   <el-scrollbar class="scroll">
     <div>
-      <div class="title" :class="{ 'title-display': titleUsesDisplayFont }">
+      <div class="title">
         <img class="logo" :src="logoUrl" alt="" />
         <div>{{settingStore.settings.title}}</div>
       </div>
-      <button v-perm="'email:send'" class="compose-bar" type="button" @click="openCompose">
+      <LiquidGlass v-if="hasPerm('email:send')" as="button" type="button" class="compose-bar"
+                   preset="tinted" :options="composeGlass" @click="openCompose">
         <Icon icon="hugeicons:quill-write-01" width="22" height="22" />
         <span>{{ $t('compose') }}</span>
-      </button>
+      </LiquidGlass>
       <el-menu :collapse="false" text-color="var(--aside-text)" active-text-color="var(--aside-text)" style="margin-top: 6px">
         <el-menu-item @click="router.push({name: 'email'})" index="email"
                       :class="route.meta.name === 'email' ? 'choose-item' : ''">
@@ -74,8 +75,11 @@
 </template>
 
 <script setup>
+import {hasPerm} from "@/perm/perm.js"
 import router from "@/router/index.js";
-import {computed} from "vue";
+import { glassBackend } from "@/utils/glass.js"
+import logoUrl from "@/mail-mark.svg"
+import { LiquidGlass } from "@surdeddd/liquidglass/vue"
 import { useRoute } from "vue-router";
 import {Icon} from "@iconify/vue";
 import {useSettingStore} from "@/store/setting.js";
@@ -84,8 +88,10 @@ import {useUiStore} from "@/store/ui.js";
 const settingStore = useSettingStore();
 const uiStore = useUiStore();
 const route = useRoute();
-const logoUrl = `${import.meta.env.BASE_URL}mail.png`
-const titleUsesDisplayFont = computed(() => !/\p{Script=Han}/u.test(settingStore.settings.title || ''))
+const composeGlass = {
+  backend: glassBackend, tint: '#0765ed', tintOpacity: 0.94, radius: 24,
+  saturation: 1.2, specular: 0.52, shadow: 0.15, physics: { press: true, hover: false }
+}
 
 function openCompose() {
   uiStore.writerRef.open()
@@ -93,153 +99,65 @@ function openCompose() {
 
 </script>
 
-<style lang="scss" scoped>
-
-@font-face {
-  font-family: "BAHAMASB";
-  src: url("/fonts/BAHAMASB.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
+<style scoped>
 .title {
-  margin: 10px 6px;
-  height: 45px;
-  border-radius: 6px;
   display: flex;
-  position: relative;
-  font-size: 18px;
-  font-weight: 600;
   align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  color: var(--aside-text);
-  transition: all 0.3s ease;
-  max-width: 240px;
-  padding: 0 10px;
-  > div {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    max-width: calc(240px - 20px - 32px - 5px);
-  }
-
-  .logo {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-    object-fit: contain;
-  }
-
-  .user-right-icon {
-    align-self: center;
-    position: absolute;
-    font-size: 12px;
-    right: 8px;
-    color: var(--aside-text);
-  }
-
+  gap: 12px;
+  height: 44px;
+  margin: 16px 20px 20px;
+  color: var(--el-text-color-primary);
+  font: 700 21px/1.2 var(--display-font);
+  letter-spacing: -.04em;
 }
-
-.title.title-display {
-  font-family: "BAHAMASB", Inter, "Helvetica Neue", Helvetica, sans-serif;
-  font-size: 22px;
-  font-weight: normal;
+.title > div {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-
+.logo {
+  width: 38px;
+  filter: drop-shadow(0 3px 5px #055db72b);
+}
 .compose-bar {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: calc(100% - 24px);
-  height: 42px;
-  margin-right: 12px;
-  margin-left: 12px;
-  margin-bottom: 15px;
-  border: 0;
-  border-radius: 8px;
-  background: #1c1c1e;
-  color: #ffffff;
-  font-family: inherit;
+  gap: 10px;
+  width: calc(100% - 32px);
+  height: 48px;
+  margin: 0 16px 22px;
+  border: 1px solid #ffffff73;
+  border-radius: 24px;
+  background: #0765ed;
+  color: white;
+  font-weight: 600;
   font-size: 15px;
-  line-height: 1;
   cursor: pointer;
-
-  &:hover {
-    background: #000000;
-  }
-
-  @media (max-width: 767px) {
-    display: none;
-  }
 }
-
+.compose-bar:hover { filter: brightness(1.07); }
 .manage-title {
-  margin-top: 16px;
-  padding-left: 22px;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--secondary-text-color);
-}
-
-.el-menu-item {
-  margin: 3px 12px !important;
-  border-radius: 6px;
-  height: 36px;
-  padding: 10px !important;
-}
-
-.choose-item {
-  font-weight: 400;
-  background: var(--aside-menu-active-background) !important;
-  backdrop-filter: blur(4px);
-}
-
-@media (hover: hover) {
-  .el-menu-item:hover {
-    background: var(--aside-hover) !important;
-  }
-}
-
-:global(html.dark) .compose-bar {
-  background: #f2f2f4;
-  color: #1c1c1e;
-
-  &:hover {
-    background: #ffffff;
-  }
-}
-
-.menu-name {
-  user-select: none;
-}
-
-
-:deep(.el-scrollbar__wrap--hidden-default ) {
-  background: var(--aside-backgound) !important;
-}
-
-:deep(.el-menu-item) {
-  background: var(--aside-backgound);
-}
-
-:deep(.el-menu) {
-  background: var(--aside-backgound);
-}
-
-.el-menu {
-  border-right: 0;
-  width: 260px;
-}
-
-:deep(.el-divider__text) {
-  background: var(--aside-backgound);
+  margin: 22px 22px 8px;
   color: var(--aside-text);
+  font-size: 12px;
 }
-
-.scroll {
-
+.el-menu {
+  border: none;
+  background: transparent;
 }
+.el-menu .el-menu-item {
+  margin: 4px 12px;
+  height: 44px;
+  border-radius: 15px;
+  font-size: 15px;
+  padding: 0 16px !important;
+}
+.el-menu .el-menu-item:hover { background: var(--aside-hover); }
+.el-menu .choose-item {
+  color: var(--nav-active);
+  font-weight: 600;
+  background: var(--aside-menu-active-background);
+  box-shadow: var(--glass-edge), 0 3px 12px #124a8810;
+}
+.menu-name { user-select: none; }
 </style>

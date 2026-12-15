@@ -1,5 +1,5 @@
 <template>
-  <div class="email-container">
+  <div class="email-container" :style="{ '--mail-row-height': itemHeight + 'px' }">
     <div class="header-actions">
       <el-checkbox
           v-model="checkAll"
@@ -53,6 +53,8 @@
                 <Icon v-else icon="solar:star-line-duotone" width="18" height="18"/>
               </div>
               <div v-if="!showStar"></div>
+              <span class="sender-avatar" v-if="item.initial" aria-hidden="true"
+                    :style="{ '--sender-hue': item.senderHue }">{{ item.initial }}</span>
               <div class="title title-column">
 
                 <div class="email-sender" :style=" (showStatus ? 'gap: 10px;' : '') + ((item.unread === EmailUnreadEnum.UNREAD && showUnread)  ? 'font-weight: bold' : '')">
@@ -243,7 +245,7 @@ import {fromNow} from "@/utils/day.js";
 import {useI18n} from "vue-i18n";
 import {EmailUnreadEnum} from "@/enums/email-enum.js";
 import { UseVirtualList } from '@vueuse/components'
-import { useScroll } from '@vueuse/core'
+import { useMediaQuery, useScroll } from '@vueuse/core'
 
 const props = defineProps({
   getEmailList: Function,
@@ -314,12 +316,9 @@ const firstLoad = ref(true)
 let scrollTop = 0
 const latestEmail = ref(null)
 const scrollbarRef = ref(null)
-// iPad can report a Mac platform when requesting desktop websites.
-const isMacOS = /Mac/.test(navigator.platform) && navigator.maxTouchPoints <= 1
 let reqLock = false
-let isMobile = ref(innerWidth < 1367)
+const isMobile = useMediaQuery('(max-width: 1120px)')
 let skeletonRows = 0
-const timePaddingRight = ref('');
 const keyCount = ref(0);
 const dropdownRef = ref(null);
 const dropdownCloseLock = ref(false);
@@ -379,10 +378,6 @@ onUnmounted(() => {
 
 getEmailList()
 
-window.onresize = () => {
-  isMobile.value = innerWidth < 1367
-}
-
 function onScroll(e) {
   scrollTop = e.target.scrollTop;
 }
@@ -400,16 +395,8 @@ const itemHeight = computed(() => {
     if (props.type === 'all-email') {
       return isMobile.value ? 132 : 65;
     } else  {
-      return isMobile.value ? 83 : 48;
+      return isMobile.value ? 88 : 62;
     }
-})
-
-watch(emailList, () => {
-  updateHasScrollbar();
-})
-
-watch(scrollbarRef, () => {
-  updateHasScrollbar();
 })
 
 // 强制刷新 (itemHeight 更改后虚拟滚动列表不会自己更新)
@@ -533,25 +520,6 @@ const handleContextmenu = (event, email) => {
 
   rightClickEmail.value = email;
   rightClickEmail.value.rightChecked = true
-}
-
-function updateHasScrollbar() {
-  nextTick(() => {
-
-    if (isMacOS) {
-      timePaddingRight.value = '15px'
-      return
-    }
-
-    const doc = document.querySelector('.virtual');
-    if (doc) {
-      if (doc.scrollHeight > doc.clientHeight) {
-        timePaddingRight.value = '6px';
-      } else {
-        timePaddingRight.value = '15px'
-      }
-    }
-  })
 }
 
 function getSkeletonRows() {
@@ -881,6 +849,12 @@ function getEmailList(refresh = false) {
 function handleList(list) {
   list.forEach(email => {
     email.formatCreateTime = fromNow(email.createTime);
+    if (!props.showStatus && props.type !== 'draft') {
+      const sender = (email.name || email.sendEmail || '').trim()
+      const first = sender.codePointAt(0)
+      email.initial = first ? String.fromCodePoint(first).toUpperCase() : '✉'
+      email.senderHue = ((first || 0) * 137) % 360
+    }
     email.test = t('received')
     const statusIconMap = {
       0: { icon: 'ic:round-mark-email-read', color: '#51C76B', content: t('received') },
@@ -1045,19 +1019,16 @@ function renderHighlight(value) {
   align-items: center;
   position: relative;
   transition: background 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
-  height: 48px;
-  @media (max-width: 1366px) {
-    height: 83px;
-  }
+  height: var(--mail-row-height);
 
   @media (pointer: coarse) {
     /* 触屏 */
     user-select: none;
   }
   &.all-email {
-    height: 65px;
-    @media (max-width: 1366px) {
-      height: 132px;
+    @media (min-width: 1121px) {
+      .title .email-text { grid-template-columns: minmax(0, auto) minmax(0, 1fr); }
+      .user-info { flex-wrap: nowrap; }
     }
   }
   .user-info {
@@ -1067,7 +1038,7 @@ function renderHighlight(value) {
     margin-top: 5px;
     margin-bottom: 2px;
     color: var(--email-scroll-content-color);
-    @media (max-width: 1366px) {
+    @media (max-width: 1120px) {
       flex-direction: column;
     }
 
@@ -1108,7 +1079,7 @@ function renderHighlight(value) {
     padding-left: 15px;
     padding-right: 20px;
     justify-content: center;
-    @media (min-width: 1367px) {
+    @media (min-width: 1121px) {
       justify-content: start;
       height: 100%;
       align-self: start;
@@ -1116,35 +1087,28 @@ function renderHighlight(value) {
     }
   }
 
-  .title-column {
-    @media (max-width: 1366px) {
-      grid-template-columns: 1fr !important;
-      gap: 4px !important;
-    }
-  }
-
   .title {
     flex: 1;
     display: grid;
-    grid-template-columns: 240px 1fr;
-    @media (max-width: 1366px) {
+    grid-template-columns: clamp(142px, 14vw, 235px) minmax(0, 1fr);
+    @media (max-width: 1120px) {
       padding-right: 15px;
-    }
-    @media (max-width: 1366px) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 4px;
     }
 
     .email-sender {
       color: var(--el-text-color-primary);
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      @media (min-width: 1121px) { padding-right: 12px; }
 
       .email-status {
         display: flex;
         flex-direction: column;
         align-content: center;
-        @media (max-width: 1366px) {
+        @media (max-width: 1120px) {
           flex-direction: row;
           gap: 5px;
         }
@@ -1153,14 +1117,15 @@ function renderHighlight(value) {
       .name {
         display: grid;
         gap: 5px;
-        grid-template-columns: auto 1fr;
+        grid-template-columns: minmax(0, auto) 1fr;
+        min-width: 0;
 
         > span:last-child {
           display: flex;
           align-items: center;
         }
 
-        @media (min-width: 1366px) {
+        @media (min-width: 1121px) {
           grid-template-columns: 1fr;
           > span:last-child {
             display: none;
@@ -1185,7 +1150,7 @@ function renderHighlight(value) {
       .phone-time {
         font-weight: normal;
         font-size: 12px;
-        @media (min-width: 1367px) {
+        @media (min-width: 1121px) {
           display: none;
         }
       }
@@ -1195,7 +1160,7 @@ function renderHighlight(value) {
       .text-skeleton-one {
         width: 80%;
         height: 16px;
-        @media (max-width: 1366px) {
+        @media (max-width: 1120px) {
           width: 40%;
         }
         @media (max-width: 767px) {
@@ -1206,10 +1171,10 @@ function renderHighlight(value) {
       .text-skeleton-two {
         width: min(300px, 100%);
         height: 16px;
-        @media (min-width: 1367px) {
+        @media (min-width: 1121px) {
           display: none;
         }
-        @media (max-width: 1366px) {
+        @media (max-width: 1120px) {
           width: 100%;
         }
       }
@@ -1217,9 +1182,9 @@ function renderHighlight(value) {
 
     .email-text {
       display: grid;
-      grid-template-columns: auto 1fr;
-      @media (max-width: 1366px) {
-        grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      @media (min-width: 1121px) {
+        .email-content { padding-left: 5px; }
       }
 
       .email-subject {
@@ -1229,14 +1194,15 @@ function renderHighlight(value) {
         overflow: hidden;
         white-space: nowrap;
         min-width: 0;
-        @media (min-width: 1367px) {
+        @media (min-width: 1121px) {
           padding-left: 5px;
         }
       }
 
       .to-email {
+        order: 1;
         flex: 0 0 auto;
-        max-width: 220px;
+        max-width: min(34%, 180px);
         overflow: hidden;
         color: var(--secondary-text-color);
         font-size: 12px;
@@ -1246,7 +1212,7 @@ function renderHighlight(value) {
 
       .code-tag {
         flex: 0 0 auto;
-        max-width: 170px;
+        max-width: min(40%, 170px);
         height: 20px;
         line-height: 20px;
         font-size: 14px;
@@ -1268,9 +1234,9 @@ function renderHighlight(value) {
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-        padding-left: 10px;
+        font-size: 13px;
         color: var(--email-scroll-content-color);
-        @media (max-width: 1366px) {
+        @media (max-width: 1120px) {
           padding-left: 0;
           margin-top: 0;
         }
@@ -1284,15 +1250,15 @@ function renderHighlight(value) {
     font-size: 12px;
     white-space: nowrap;
     display: flex;
-    padding-left: 15px;
+    padding-left: 12px;
     align-items: center;
-    @media (max-width: 1366px) {
+    @media (max-width: 1120px) {
       display: none;
     }
   }
 
   .email-right-skeleton {
-    @media (max-width: 1366px) {
+    @media (max-width: 1120px) {
       display: none;
     }
   }
@@ -1316,16 +1282,34 @@ function renderHighlight(value) {
 }
 
 
+.sender-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 12px;
+  border-radius: 50%;
+  font-weight: 600;
+  color: hsl(var(--sender-hue) 54% 32%);
+  background: hsl(var(--sender-hue) 68% 91%);
+  @media (max-width: 600px) { display: none; }
+}
+:global(html.dark .sender-avatar) {
+  color: hsl(var(--sender-hue) 82% 84%);
+  background: hsl(var(--sender-hue) 34% 29%);
+}
+
 .phone-star {
   display: none;
 }
 
 .pc-star {
   display: flex;
-  width: 40px;
+  width: 36px;
 }
 
-@media (max-width: 1366px) {
+@media (max-width: 1120px) {
   .pc-star {
     display: none;
   }
@@ -1341,7 +1325,7 @@ function renderHighlight(value) {
 }
 
 .email-time {
-  padding-right: v-bind(timePaddingRight);
+  padding-right: 16px;
 }
 
 :deep(.el-scrollbar__view) {
@@ -1353,7 +1337,7 @@ function renderHighlight(value) {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 15px;
-  padding: 3px 15px;
+  padding: 9px 15px;
   box-shadow: var(--header-actions-border);
 
   .header-left {
